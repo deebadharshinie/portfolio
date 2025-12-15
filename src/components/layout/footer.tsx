@@ -1,29 +1,25 @@
 import { Github, Linkedin, Mail } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export function Footer() {
   return (
     <footer className="bg-secondary">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-4 py-8 px-4 md:flex-row md:px-6">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-6 py-10 px-4 md:flex-row md:px-6">
         <p className="text-sm text-muted-foreground">
           &copy; {new Date().getFullYear()} Deeba Dharshinie. All rights reserved.
         </p>
-        <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" asChild>
-            <a href="https://www.linkedin.com/in/deeba-dharshinie-8971132a4" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <Linkedin className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
-            </a>
-          </Button>
-          <Button variant="ghost" size="icon" asChild>
-            <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              <Github className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
-            </a>
-          </Button>
-          <Button variant="ghost" size="icon" asChild>
-            <a href="mailto:deebadharshinie31@gmail.com" aria-label="Email">
-              <Mail className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
-            </a>
-          </Button>
+        <div className="flex flex-col items-center gap-4 md:flex-row md:gap-6">
+          <a href="https://www.linkedin.com/in/deeba-dharshinie-8971132a4" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary">
+            <Linkedin className="h-6 w-6" />
+            <span className="text-sm font-medium">LinkedIn</span>
+          </a>
+          <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary">
+            <Github className="h-6 w-6" />
+            <span className="text-sm font-medium">GitHub</span>
+          </a>
+          <a href="mailto:deebadharshinie31@gmail.com" className="flex items-center gap-3 text-muted-foreground transition-colors hover:text-primary">
+            <Mail className="h-6 w-6" />
+            <span className="text-sm font-medium">deebadharshinie31@gmail.com</span>
+          </a>
         </div>
       </div>
     </footer>
