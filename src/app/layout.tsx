@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
-import { Orbitron, Space_Grotesk } from 'next/font/google'
+import { Poppins, Inter } from 'next/font/google'
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,16 +8,17 @@ export const metadata: Metadata = {
   description: "A professional portfolio for an aspiring Full-Stack Developer.",
 };
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-body',
 })
 
-const orbitron = Orbitron({
+const poppins = Poppins({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-headline',
+  weight: ['400', '700']
 })
 
 
@@ -27,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark !scroll-smooth ${spaceGrotesk.variable} ${orbitron.variable}`}>
+    <html lang="en" className={`!scroll-smooth ${inter.variable} ${poppins.variable}`}>
       <head/>
       <body className="font-body antialiased">
         {children}
