@@ -15,12 +15,12 @@ export function Footer() {
             </a>
           </Button>
           <Button variant="ghost" size="icon" asChild>
-            <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <Github className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
             </a>
           </Button>
           <Button variant="ghost" size="icon" asChild>
-            <a href="mailto:deebadharshinie@example.com" aria-label="Email">
+            <a href="mailto:deebadharshinie31@gmail.com" aria-label="Email">
               <Mail className="h-5 w-5 text-muted-foreground transition-colors hover:text-foreground" />
             </a>
           </Button>
