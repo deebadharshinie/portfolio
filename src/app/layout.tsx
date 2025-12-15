@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
-import { Inter, Playfair_Display } from 'next/font/google'
+import { Orbitron, Space_Grotesk } from 'next/font/google'
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -8,13 +8,13 @@ export const metadata: Metadata = {
   description: "A professional portfolio for an aspiring Full-Stack Developer.",
 };
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-body',
 })
 
-const playfairDisplay = Playfair_Display({
+const orbitron = Orbitron({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-headline',
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark !scroll-smooth ${inter.variable} ${playfairDisplay.variable}`}>
+    <html lang="en" className={`dark !scroll-smooth ${spaceGrotesk.variable} ${orbitron.variable}`}>
       <head/>
       <body className="font-body antialiased">
         {children}
