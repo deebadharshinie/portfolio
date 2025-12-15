@@ -27,8 +27,8 @@ export function HeroSection() {
             </Link>
           </Button>
         </div>
-        <p className="mt-8 text-sm text-muted-foreground">
-          My goal is to become a skilled full-stack developer and secure a position in a top technology company.
+        <p className="mt-8 max-w-[900px] text-sm text-muted-foreground">
+          I am a passionate Computer Science Engineering student currently in my third year, focused on building clean, user-friendly, and impactful web applications. I am actively developing my skills in frontend and backend technologies and continuously working on real-world projects to strengthen my practical knowledge. My goal is to become a skilled full-stack developer and secure a position in a top technology company by combining strong fundamentals, consistent learning, and hands-on experience.
         </p>
       </div>
     </section>
