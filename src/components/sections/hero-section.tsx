@@ -12,7 +12,7 @@ export function HeroSection() {
             Aspiring Full-Stack Developer
           </h1>
           <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
-            A passionate Computer Science Engineering student focused on building clean, user-friendly, and impactful web applications.
+            Aspiring Full-Stack Developer | Computer Science Engineering Student | Frontend Enthusiast
           </p>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row">
