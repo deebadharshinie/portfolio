@@ -21,25 +21,25 @@
     {
       "id": "project-translation-system",
       "description": "Abstract representation of language translation.",
-      "imageUrl": "https://images.unsplash.com/photo-1641476609263-2b432f0f6850?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxsYW5ndWFnZSUyMHRyYW5zbGF0aW9ufGVufDB8fHx8MTc2NTgwNzgxM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F2f60ad57-930a-48a5-961f-1335d8234839_2_1721841315848.png",
       "imageHint": "language translation"
     },
     {
       "id": "project-parkqwik",
       "description": "Web application interface for a parking service.",
-      "imageUrl": "https://images.unsplash.com/photo-1740439615410-83192d0ebda6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwYXJraW5nJTIwYXBwfGVufDB8fHx8MTc2NTc4MTUyOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F8a639904-8c8f-4318-9778-95801458e0a8_2_1721841317769.png",
       "imageHint": "parking app"
     },
     {
       "id": "project-event-scheduler",
       "description": "A calendar interface of an event scheduler app.",
-      "imageUrl": "https://images.unsplash.com/photo-1759651037868-eb8039c79ed1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FsZW5kYXIlMjBhcHB8ZW58MHx8fHwxNzY1Njk2MjcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2Fa7271424-601e-4512-8735-96c21e51b1f1_2_1721841319859.png",
       "imageHint": "calendar app"
     },
     {
       "id": "project-healthcare-access",
       "description": "Digital representation of healthcare technology.",
-      "imageUrl": "https://images.unsplash.com/photo-1578496479763-c21c718af028?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWFsdGhjYXJlJTIwdGVjaHxlbnwwfHx8fDE3NjU3MzY4NDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F9b0b4e0f-21a4-44a6-8968-07e0591b6e49_2_1721841322197.png",
       "imageHint": "healthcare tech"
     },
     {
