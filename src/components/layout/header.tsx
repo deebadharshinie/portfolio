@@ -67,7 +67,7 @@ export function Header() {
               {link.label}
             </Link>
           ))}
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="default" size="sm">
             <a href="/Deeba-Dharshinie-Resume.pdf" download>
               Resume <Download className="ml-2 h-4 w-4" />
             </a>
@@ -102,7 +102,7 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild variant="outline" className="w-full">
+            <Button asChild variant="default" className="w-full">
               <a href="/Deeba-Dharshinie-Resume.pdf" download>
                 Resume <Download className="ml-2 h-4 w-4" />
               </a>

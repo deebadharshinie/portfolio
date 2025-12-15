@@ -28,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark !scroll-smooth ${inter.variable} ${poppins.variable}`}>
+    <html lang="en" className={`!scroll-smooth ${inter.variable} ${poppins.variable}`}>
       <head/>
       <body className="font-body antialiased">
         {children}
