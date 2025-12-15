@@ -53,6 +53,12 @@
       "description": "Academic Excellence Award from Nadar Saraswathi College of Engineering & Technology.",
       "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2Fa8929780-f09b-4395-8a9d-161b9a022986_2_1721893303867.jpeg",
       "imageHint": "award certificate"
+    },
+    {
+      "id": "parkqwik-logo",
+      "description": "ParkQwik company logo.",
+      "imageUrl": "https://images.unsplash.com/photo-1622465911368-72162f8da3e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NjU3NTU0NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "company logo"
     }
   ]
 }
