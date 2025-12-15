@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -19,9 +19,14 @@ export function HeroSection() {
           <Button asChild size="lg">
             <Link href="#projects">View My Work</Link>
           </Button>
+          <Button asChild variant="secondary" size="lg">
+            <a href="/Deeba-Dharshinie-Resume.pdf" download>
+              Download Resume <Download className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="#about">
-              Learn More <ArrowDown className="ml-2 h-4 w-4" />
+            <Link href="#contact">
+              Contact Me <ArrowDown className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>

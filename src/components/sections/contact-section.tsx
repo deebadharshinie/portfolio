@@ -61,7 +61,7 @@ export function ContactSection() {
         <h2 className="mb-12 text-center font-headline text-3xl font-bold text-primary md:text-4xl">
           Contact Me
         </h2>
-        <Card className="overflow-hidden shadow-lg">
+        <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
           <div className="grid md:grid-cols-2">
             <div className="p-8 md:p-12">
               <h3 className="mb-6 font-headline text-2xl font-semibold">Get in Touch</h3>
@@ -75,7 +75,7 @@ export function ContactSection() {
                 </a>
                 <div className="flex items-center gap-4 text-muted-foreground">
                   <Phone className="h-6 w-6 text-accent" />
-                  <span>+91 (123) 456-7890</span>
+                  <span>+91 (123) 456-7890 (Call me for inquiries)</span>
                 </div>
               </div>
               <div className="mt-8 border-t border-border pt-8">
