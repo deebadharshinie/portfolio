@@ -11,12 +11,15 @@ export function HeroSection() {
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-6 px-4 text-center md:px-6">
         <div className="space-y-4">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Aspiring Full-Stack Developer
+            Deeba Dharshinie
           </h1>
-          <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
+          <p className="mx-auto max-w-[900px] text-lg text-muted-foreground md:text-xl">
             Aspiring Full-Stack Developer | Computer Science Engineering Student | Frontend Enthusiast
           </p>
         </div>
+        <p className="mt-4 max-w-[900px] text-base text-muted-foreground">
+          I am a passionate Computer Science Engineering student currently in my third year, focused on building clean, user-friendly, and impactful web applications. I am actively developing my skills in frontend and backend technologies and continuously working on real-world projects to strengthen my practical knowledge. My goal is to become a skilled full-stack developer and secure a position in a top technology company by combining strong fundamentals, consistent learning, and hands-on experience.
+        </p>
         <div className="flex flex-col gap-4 sm:flex-row">
           <Button asChild size="lg">
             <Link href="#projects">View My Work</Link>
@@ -27,9 +30,6 @@ export function HeroSection() {
             </Link>
           </Button>
         </div>
-        <p className="mt-8 max-w-[900px] text-sm text-muted-foreground">
-          I am a passionate Computer Science Engineering student currently in my third year, focused on building clean, user-friendly, and impactful web applications. I am actively developing my skills in frontend and backend technologies and continuously working on real-world projects to strengthen my practical knowledge. My goal is to become a skilled full-stack developer and secure a position in a top technology company by combining strong fundamentals, consistent learning, and hands-on experience.
-        </p>
       </div>
     </section>
   );
