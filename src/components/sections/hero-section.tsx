@@ -6,7 +6,7 @@ export function HeroSection() {
   return (
     <section id="home" className="relative h-[calc(100vh-5rem)] w-full">
       <div className="absolute inset-0 bg-background">
-        <div className="absolute inset-0 bg-grid-slate-100/[0.4] [mask-image:radial-gradient(ellipse_at_center,white,transparent_60%)] dark:bg-grid-slate-700/[0.4]" />
+        <div className="absolute inset-0 bg-grid-slate-900/[0.4] [mask-image:radial-gradient(ellipse_at_center,white,transparent_60%)]" />
       </div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-6 px-4 text-center md:px-6">
         <div className="space-y-4">
