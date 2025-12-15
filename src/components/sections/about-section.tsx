@@ -11,7 +11,7 @@ export function AboutSection() {
         <h2 className="mb-12 text-center font-headline text-3xl font-bold text-primary md:text-4xl">
           About Me
         </h2>
-        <Card className="overflow-hidden shadow-lg">
+        <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
           <div className="grid md:grid-cols-3">
             <div className="md:col-span-1">
               {avatarImage && (

@@ -14,6 +14,7 @@ const navLinks = [
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
   { href: "#achievements", label: "Achievements" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -25,7 +26,11 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
       
-      const sections = navLinks.map(link => document.querySelector(link.href));
+      const sections = navLinks.map(link => {
+        const element = document.querySelector(link.href);
+        return element as HTMLElement;
+      }).filter(Boolean);
+
       const scrollPosition = window.scrollY + 150;
 
       sections.forEach(section => {

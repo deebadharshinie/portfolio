@@ -46,7 +46,7 @@ export function ExperienceSection() {
         </h2>
         <div className="mx-auto max-w-3xl space-y-8">
           {experiences.map((exp, index) => (
-            <Card key={index} className="shadow-lg transition-shadow duration-300 hover:shadow-xl">
+            <Card key={index} className="shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
               <CardHeader>
                 <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex items-center gap-3">
