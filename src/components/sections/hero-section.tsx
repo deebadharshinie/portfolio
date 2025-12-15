@@ -11,7 +11,7 @@ export function HeroSection() {
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-6 px-4 text-center md:px-6">
         <div className="space-y-4">
           <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Deeba Dharshinie
+            Aspiring Full-Stack Developer
           </h1>
           <p className="mx-auto max-w-[700px] text-lg text-muted-foreground md:text-xl">
             Aspiring Full-Stack Developer | Computer Science Engineering Student | Frontend Enthusiast
