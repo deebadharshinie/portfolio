@@ -3,7 +3,7 @@
     {
       "id": "avatar",
       "description": "A professional portrait of Deeba Dharshinie.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F98f24419-f831-419b-8378-00514109787e_2_1721835749258.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F3a92544e-a6a9-4629-9e8c-300a0b2719a9_2_1721890333333.png",
       "imageHint": "professional portrait"
     },
     {
@@ -21,32 +21,38 @@
     {
       "id": "project-translation-system",
       "description": "Abstract representation of language translation.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F2f60ad57-930a-48a5-961f-1335d8234839_2_1721841315848.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F164a6311-574a-47a2-9b2f-356c38b2512f_2_1721890886568.png",
       "imageHint": "language translation"
     },
     {
       "id": "project-parkqwik",
       "description": "Web application interface for a parking service.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F8a639904-8c8f-4318-9778-95801458e0a8_2_1721841317769.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F20594833-255d-4560-84a1-05a9f5d13540_2_1721890887132.png",
       "imageHint": "parking app"
     },
     {
       "id": "project-event-scheduler",
       "description": "A calendar interface of an event scheduler app.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2Fa7271424-601e-4512-8735-96c21e51b1f1_2_1721841319859.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F3b218f29-2244-48e7-9d7a-a309e46a75f8_2_1721890887687.png",
       "imageHint": "calendar app"
     },
     {
       "id": "project-healthcare-access",
       "description": "Digital representation of healthcare technology.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F9b0b4e0f-21a4-44a6-8968-07e0591b6e49_2_1721841322197.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F88c886a1-f3a1-430c-b26a-9128f73111f6_2_1721891008061.png",
       "imageHint": "healthcare tech"
     },
     {
       "id": "contact",
       "description": "An abstract image representing communication or contact.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F4009386c-0612-4217-9154-1b9432f913d0_2_1721842939268.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F3057e62d-947b-4a57-a9c6-8809e6a7536d_2_1721891129994.png",
       "imageHint": "contact"
+    },
+    {
+      "id": "academic-excellence-award",
+      "description": "Academic Excellence Award from Nadar Saraswathi College of Engineering & Technology.",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2Fa8929780-f09b-4395-8a9d-161b9a022986_2_1721893303867.jpeg",
+      "imageHint": "award certificate"
     }
   ]
 }

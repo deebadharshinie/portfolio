@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Trophy, Star } from "lucide-react";
+import { Trophy, Star, Award } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const hackathonImage = PlaceHolderImages.find(p => p.id === 'hackathon-win');
 const unstopImage = PlaceHolderImages.find(p => p.id === 'unstop-ranking');
+const academicExcellenceImage = PlaceHolderImages.find(p => p.id === 'academic-excellence-award');
 
 const certifications = [
   "Web Development", "Java", "HTML", "OOPs", "Generative AI"
@@ -72,6 +73,32 @@ export function AchievementsSection() {
           </Card>
 
           <Card className="flex flex-col shadow-lg">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-3 font-headline text-2xl">
+                <Award className="h-8 w-8 text-accent" />
+                Academic Excellence
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-grow">
+              {academicExcellenceImage && (
+                <div className="mb-4 overflow-hidden rounded-lg">
+                  <Image
+                    src={academicExcellenceImage.imageUrl}
+                    alt={academicExcellenceImage.description}
+                    width={600}
+                    height={800}
+                    className="w-full object-cover transition-transform duration-300 hover:scale-105"
+                    data-ai-hint={academicExcellenceImage.imageHint}
+                  />
+                </div>
+              )}
+              <p className="mb-2 text-muted-foreground">
+                Honored with the <span className="font-semibold text-foreground">Academic Excellence Award</span> for outstanding performance in the Anna University Examinations, securing 1st and 3rd position in I Year.
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="flex flex-col shadow-lg lg:col-span-3">
             <CardHeader>
               <CardTitle className="font-headline text-2xl">Certifications</CardTitle>
             </CardHeader>
