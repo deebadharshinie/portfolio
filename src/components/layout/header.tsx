@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -53,7 +53,7 @@ export function Header() {
         <Link href="#home" className="text-2xl font-bold font-headline text-primary transition-transform hover:scale-105">
           FolioForge
         </Link>
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-4">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -67,6 +67,11 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <Button asChild variant="outline" size="sm">
+            <a href="/Deeba-Dharshinie-Resume.pdf" download>
+              Resume <Download className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </nav>
         <Button
           variant="ghost"
@@ -97,6 +102,11 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
+            <Button asChild variant="outline" className="w-full">
+              <a href="/Deeba-Dharshinie-Resume.pdf" download>
+                Resume <Download className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
           </nav>
         </div>
       )}
