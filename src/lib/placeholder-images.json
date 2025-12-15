@@ -9,13 +9,13 @@
     {
       "id": "hackathon-win",
       "description": "A photo of a person or team receiving an award at a hackathon.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F62ddb387-21a7-47b2-bd77-160a2b8e3a24_2_1721833501712.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/ac090a2c-e144-42f2-8d76-8809e3a67035_2_1722425026727.jpeg",
       "imageHint": "hackathon award"
     },
     {
       "id": "unstop-ranking",
       "description": "A screenshot of Unstop profile showing global rank.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F4a0a4c28-98e3-4705-8ca7-27b204646738_2_1721838848419.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/4a0a4c28-98e3-4705-8ca7-27b204646738_2_1721838848419.png",
       "imageHint": "unstop profile"
     },
     {
@@ -27,37 +27,37 @@
     {
       "id": "project-parkqwik",
       "description": "Web application interface for a parking service.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F20594833-255d-4560-84a1-05a9f5d13540_2_1721890887132.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/f16ce617-e7e2-44a6-969c-0c30a2f42a59_2_1722424451009.jpeg",
       "imageHint": "parking app"
     },
     {
       "id": "project-event-scheduler",
       "description": "A calendar interface of an event scheduler app.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F3b218f29-2244-48e7-9d7a-a309e46a75f8_2_1721890887687.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/0491a92e-d007-4c45-98f5-3006aa6b83f3_2_1722424497914.jpeg",
       "imageHint": "calendar app"
     },
     {
       "id": "project-healthcare-access",
       "description": "Digital representation of healthcare technology.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F88c886a1-f3a1-430c-b26a-9128f73111f6_2_1721891008061.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/d188045f-1558-45a9-9686-3507c30953a7_2_1722424560731.jpeg",
       "imageHint": "healthcare tech"
     },
     {
       "id": "contact",
       "description": "An abstract image representing communication or contact.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F3057e62d-947b-4a57-a9c6-8809e6a7536d_2_1721891129994.png",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/88f2fc92-0b29-4537-8025-a50d2db4a5b6_2_1722424597441.jpeg",
       "imageHint": "contact"
     },
     {
       "id": "academic-excellence-award",
       "description": "Academic Excellence Award from Nadar Saraswathi College of Engineering & Technology.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2Fa8929780-f09b-4395-8a9d-161b9a022986_2_1721893303867.jpeg",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/2d8f9210-9b0f-4f0f-8086-63d12d99905b_2_1722425444855.jpeg",
       "imageHint": "award certificate"
     },
     {
       "id": "parkqwik-logo",
       "description": "ParkQwik company logo.",
-      "imageUrl": "https://images.unsplash.com/photo-1622465911368-72162f8da3e2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb21wYW55JTIwbG9nb3xlbnwwfHx8fDE3NjU3NTU0NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F9ee3228d-1941-4797-a72e-c755f949826a_2_1722432298715.jpeg",
       "imageHint": "company logo"
     }
   ]
