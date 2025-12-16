@@ -26,18 +26,6 @@ export function HeroSection() {
         <p className="max-w-3xl text-muted-foreground/80">
           {homeContent.description}
         </p>
-        <div className="flex flex-col gap-4 sm:flex-row">
-          <Button asChild size="lg" className="group">
-            <Link href="#projects">
-                View My Work <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg">
-            <a href="/Deeba-Dharshinie-Resume.pdf" download>
-              Download Resume <Download className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
-        </div>
       </div>
     </section>
   );
