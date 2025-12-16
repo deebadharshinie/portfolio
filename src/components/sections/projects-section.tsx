@@ -18,7 +18,7 @@ const projects = [
     title: "AI-Powered Translation System",
     description: "An advanced system for translating English audio and video content into multiple languages using Machine Learning and Deep Learning models.",
     tags: ["Machine Learning", "Deep Learning", "AI", "Python"],
-    github: "#",
+    github: "https://github.com/deebadharshinie/audio-video-translation",
     live: "#"
   },
   {
