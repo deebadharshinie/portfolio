@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#education", label: "Education" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
+  { href: "#education", label: "Education" },
   { href: "#achievements", label: "Achievements" },
   { href: "#contact", label: "Contact" },
 ];
@@ -24,7 +24,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
+      setIsScrolled(window.scrollY > 20);
       
       const sections = navLinks.map(link => {
         const element = document.querySelector(link.href);
@@ -33,41 +33,44 @@ export function Header() {
 
       const scrollPosition = window.scrollY + 150;
 
-      sections.forEach(section => {
-        if (section && section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition) {
+      for (const section of sections) {
+        if (section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition) {
           setActiveLink(`#${section.id}`);
+          break;
         }
-      });
+      }
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll(); 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   
   return (
     <header className={cn(
       "sticky top-0 z-50 w-full transition-all duration-300",
-      isScrolled ? "bg-card/80 backdrop-blur-sm shadow-md" : "bg-transparent"
+      isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="text-2xl font-bold font-headline text-primary transition-transform hover:scale-105">
           FolioForge
         </Link>
-        <nav className="hidden md:flex items-center gap-4">
+        <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setActiveLink(link.href)}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-primary",
-                activeLink === link.href ? "text-primary" : "text-muted-foreground"
+                "px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary hover:bg-accent",
+                activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
               )}
             >
               {link.label}
             </Link>
           ))}
-          <Button asChild variant="default" size="sm">
+          <div className="w-px h-6 bg-border mx-2"></div>
+          <Button asChild variant="ghost" size="sm" className="hover:bg-primary/10 hover:text-primary">
             <a href="/Deeba-Dharshinie-Resume.pdf" download>
               Resume <Download className="ml-2 h-4 w-4" />
             </a>
@@ -84,8 +87,8 @@ export function Header() {
         </Button>
       </div>
       {isOpen && (
-        <div className="md:hidden bg-card shadow-lg">
-          <nav className="flex flex-col items-center gap-4 p-4">
+        <div className="md:hidden bg-background/95 backdrop-blur-sm pb-4">
+          <nav className="container mx-auto flex flex-col items-stretch gap-2 px-4">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -95,14 +98,14 @@ export function Header() {
                     setActiveLink(link.href);
                 }}
                 className={cn(
-                    "text-lg font-medium w-full text-center py-2 rounded-md transition-colors hover:bg-muted",
-                    activeLink === link.href ? "text-primary bg-muted" : "text-muted-foreground"
+                  "text-base font-medium text-center py-3 rounded-md transition-colors hover:bg-accent",
+                  activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
                 )}
               >
                 {link.label}
               </Link>
             ))}
-            <Button asChild variant="default" className="w-full">
+            <Button asChild variant="outline" className="w-full mt-2">
               <a href="/Deeba-Dharshinie-Resume.pdf" download>
                 Resume <Download className="ml-2 h-4 w-4" />
               </a>

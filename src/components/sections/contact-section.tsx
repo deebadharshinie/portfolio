@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -18,15 +17,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
-import { Phone, Mail, Send } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-const contactImage = PlaceHolderImages.find(p => p.id === 'contact');
+import { Phone, Mail, Send, Github, Linkedin } from "lucide-react";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
+  name: z.string().min(2, "Name must be at least 2 characters.").max(50),
   email: z.string().email("Invalid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
+  message: z.string().min(10, "Message must be at least 10 characters.").max(500),
 });
 
 export function ContactSection() {
@@ -43,104 +39,120 @@ export function ContactSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    // Here you would typically send the form data to a server or email service.
-    // For this example, we'll just simulate a delay and show a toast.
+    // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 2000));
     setIsSubmitting(false);
 
     toast({
       title: "Message Sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
+      description: "Thank you for reaching out. I'll get back to you as soon as possible.",
     });
     form.reset();
   }
 
   return (
-    <section id="contact" className="py-16 md:py-24">
+    <section id="contact" className="py-20 md:py-32 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="mb-12 text-center font-headline text-3xl font-bold text-primary md:text-4xl">
-          Contact Me
-        </h2>
-        <Card className="overflow-hidden shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-          <div className="grid md:grid-cols-2">
-            <div className="p-8 md:p-12">
-              <h3 className="mb-6 font-headline text-2xl font-semibold">Get in Touch</h3>
-              <p className="mb-8 text-muted-foreground">
-                I'm currently seeking new opportunities and would love to hear from you. Whether you have a question or just want to say hi, feel free to reach out.
-              </p>
-              <div className="space-y-4">
-                <a href="mailto:deebadharshinie31@gmail.com" className="flex items-center gap-4 text-muted-foreground transition-colors hover:text-primary">
-                  <Mail className="h-6 w-6 text-accent" />
-                  <span>deebadharshinie31@gmail.com</span>
-                </a>
-                <div className="flex items-center gap-4 text-muted-foreground">
-                  <Phone className="h-6 w-6 text-accent" />
-                  <span>+91 (123) 456-7890 (Call me for inquiries)</span>
+        <div className="text-center mb-16">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            Get In <span className="text-primary">Touch</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
+            I'm currently seeking new opportunities and would love to hear from you. Whether you have a question or just want to connect, feel free to reach out.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-5 gap-10 max-w-5xl mx-auto">
+            <div className="md:col-span-2">
+                <h3 className="font-headline text-2xl font-semibold mb-6">Contact Information</h3>
+                <div className="space-y-6">
+                    <a href="mailto:deebadharshinie31@gmail.com" className="flex items-center gap-4 group">
+                        <div className="p-3 bg-background rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
+                            <Mail className="h-5 w-5"/>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-sm">Email</p>
+                            <p className="font-medium group-hover:text-primary transition-colors">deebadharshinie31@gmail.com</p>
+                        </div>
+                    </a>
+                    <div className="flex items-center gap-4">
+                        <div className="p-3 bg-background rounded-md border border-border">
+                            <Phone className="h-5 w-5"/>
+                        </div>
+                        <div>
+                            <p className="text-muted-foreground text-sm">Phone</p>
+                            <p className="font-medium">+91 (123) 456-7890</p>
+                        </div>
+                    </div>
                 </div>
-              </div>
-              <div className="mt-8 border-t border-border pt-8">
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="name"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Name</FormLabel>
-                          <FormControl>
-                            <Input placeholder="Your Name" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email</FormLabel>
-                          <FormControl>
-                            <Input placeholder="your.email@example.com" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="message"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Message</FormLabel>
-                          <FormControl>
-                            <Textarea placeholder="Your message..." {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <Button type="submit" className="w-full" disabled={isSubmitting}>
-                      {isSubmitting ? "Sending..." : "Send Message"}
-                      {!isSubmitting && <Send className="ml-2 h-4 w-4" />}
-                    </Button>
-                  </form>
-                </Form>
-              </div>
+                <div className="mt-8 pt-6 border-t border-border">
+                     <h4 className="font-semibold mb-4">Find me on</h4>
+                     <div className="flex items-center gap-4">
+                        <a href="https://www.linkedin.com/in/deeba-dharshinie-8971132a4" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
+                            <Linkedin className="h-5 w-5" />
+                            <span className="sr-only">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
+                            <Github className="h-5 w-5" />
+                            <span className="sr-only">GitHub</span>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <div className="relative hidden min-h-[400px] md:block">
-              {contactImage && (
-                <Image
-                  src={contactImage.imageUrl}
-                  alt={contactImage.description}
-                  fill
-                  className="object-cover"
-                  data-ai-hint={contactImage.imageHint}
-                />
-              )}
+            <div className="md:col-span-3">
+                 <Card className="p-6 sm:p-8 border-border/50 bg-background">
+                    <CardContent className="p-0">
+                         <Form {...form}>
+                            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                                <FormField
+                                control={form.control}
+                                name="name"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>Your Name</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="Enter your name" {...field} className="bg-secondary focus-visible:ring-primary"/>
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                                <FormField
+                                control={form.control}
+                                name="email"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>Your Email</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="Enter your email address" {...field} className="bg-secondary focus-visible:ring-primary"/>
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                                <FormField
+                                control={form.control}
+                                name="message"
+                                render={({ field }) => (
+                                    <FormItem>
+                                    <FormLabel>Message</FormLabel>
+                                    <FormControl>
+                                        <Textarea placeholder="How can I help you?" {...field} rows={5} className="bg-secondary focus-visible:ring-primary"/>
+                                    </FormControl>
+                                    <FormMessage />
+                                    </FormItem>
+                                )}
+                                />
+                                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                                {isSubmitting ? "Sending..." : "Send Message"}
+                                {!isSubmitting && <Send className="ml-2 h-4 w-4" />}
+                                </Button>
+                            </form>
+                        </Form>
+                    </CardContent>
+                 </Card>
             </div>
-          </div>
-        </Card>
+        </div>
       </div>
     </section>
   );

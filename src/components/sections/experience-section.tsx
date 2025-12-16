@@ -6,7 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Briefcase } from "lucide-react";
+import { Briefcase, Check } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -16,13 +16,12 @@ const experiences = [
     company: "PARKQwik",
     period: "Ongoing",
     logo: "parkqwik-logo",
-    description: "Worked as a Frontend Development Intern, gaining hands-on experience in building and improving user interfaces for real-world applications.",
+    description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
     responsibilities: [
-      "Developed UI components using HTML, CSS, and JavaScript",
-      "Worked on improving usability and responsiveness",
-      "Understood real-world development workflows",
-      "Collaborated with team members on feature implementation",
-      "Gained practical exposure to frontend development in a professional environment",
+      "Developed and refined UI components using modern web technologies.",
+      "Worked on improving website responsiveness and cross-browser compatibility.",
+      "Collaborated with the development team in an Agile environment.",
+      "Gained practical experience in professional development workflows.",
     ],
   },
   {
@@ -30,58 +29,62 @@ const experiences = [
     company: "Hazzino Technology, Theni",
     period: "January 2025",
     logo: null,
-    description: "Completed a web development internship focused on frontend fundamentals and webpage creation.",
+    description: "Completed an intensive internship focused on foundational web development skills, including designing and building web pages from scratch.",
     responsibilities: [
-      "Designed and developed web pages using HTML and CSS",
-      "Gained hands-on experience in frontend development",
-      "Learned webpage structure, layout, and styling best practices",
-      "Improved understanding of responsive and user-friendly design",
-      "Applied theoretical knowledge to real-world web development tasks",
+      "Designed and developed static web pages using HTML and CSS.",
+      "Learned best practices for webpage structure, layout, and styling.",
+      "Improved understanding of responsive and user-centric design principles.",
+      "Translated theoretical knowledge into practical web development tasks.",
     ],
   },
 ];
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="py-16 md:py-24">
+    <section id="experience" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="mb-12 text-center font-headline text-3xl font-bold text-primary md:text-4xl">
-          Experience
-        </h2>
-        <div className="mx-auto max-w-3xl space-y-8">
+        <div className="text-center mb-16">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            Work <span className="text-primary">Experience</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
+            My professional journey so far, highlighting my hands-on experience in web development.
+          </p>
+        </div>
+        <div className="mx-auto max-w-4xl space-y-12">
           {experiences.map((exp, index) => {
             const logoImage = exp.logo ? PlaceHolderImages.find(p => p.id === exp.logo) : null;
             return (
-              <Card key={index} className="shadow-lg transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-                <CardHeader>
-                  <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3">
-                      {logoImage ? (
+              <Card key={index} className="flex flex-col sm:flex-row gap-6 p-6 bg-secondary border-border/50 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+                <div className="flex items-center justify-center w-20 h-20 shrink-0 bg-background rounded-lg border border-border">
+                   {logoImage ? (
                         <Image
                           src={logoImage.imageUrl}
                           alt={`${exp.company} logo`}
-                          width={40}
-                          height={40}
-                          className="rounded-full"
+                          width={48}
+                          height={48}
+                          className="rounded-md object-contain"
                           data-ai-hint={logoImage.imageHint}
                         />
                       ) : (
-                        <Briefcase className="h-8 w-8 text-accent" />
+                        <Briefcase className="h-8 w-8 text-primary" />
                       )}
-                      <CardTitle className="font-headline text-2xl">{exp.role}</CardTitle>
+                </div>
+                <div className="flex-1">
+                    <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-2">
+                        <CardTitle className="font-headline text-xl">{exp.role}</CardTitle>
+                        <Badge variant="outline" className="mt-2 sm:mt-0 border-primary/30 text-primary-foreground bg-primary/20">{exp.period}</Badge>
                     </div>
-                    <Badge variant="outline">{exp.period}</Badge>
-                  </div>
-                  <CardDescription className="pt-1 text-base">{exp.company}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="mb-4 text-muted-foreground">{exp.description}</p>
-                  <ul className="list-disc space-y-2 pl-5 text-muted-foreground">
-                    {exp.responsibilities.map((resp, i) => (
-                      <li key={i}>{resp}</li>
-                    ))}
-                  </ul>
-                </CardContent>
+                    <CardDescription className="mb-4">{exp.company}</CardDescription>
+                    <ul className="space-y-2">
+                        {exp.responsibilities.map((resp, i) => (
+                        <li key={i} className="flex items-start gap-3">
+                            <Check className="h-4 w-4 mt-1 text-primary shrink-0"/>
+                            <span className="text-muted-foreground text-sm">{resp}</span>
+                        </li>
+                        ))}
+                    </ul>
+                </div>
               </Card>
             )
           })}

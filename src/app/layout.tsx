@@ -30,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`dark !scroll-smooth ${inter.variable} ${poppins.variable}`}>
       <head/>
-      <body className="font-body antialiased">
+      <body className="font-body bg-background antialiased">
         {children}
         <Toaster />
       </body>

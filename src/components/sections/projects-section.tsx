@@ -3,79 +3,107 @@ import Link from "next/link";
 import {
   Card,
   CardContent,
-  CardFooter,
+  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Github, ExternalLink } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Badge } from "@/components/ui/badge";
 
 const projects = [
   {
     id: "project-translation-system",
-    title: "Translation System",
-    description: "Translation of English audio and video content into multiple languages using Machine Learning (ML) and Deep Learning (DL) models.",
+    title: "AI-Powered Translation System",
+    description: "An advanced system for translating English audio and video content into multiple languages using Machine Learning and Deep Learning models.",
+    tags: ["Machine Learning", "Deep Learning", "AI", "Python"],
+    github: "#",
+    live: "#"
   },
   {
     id: "project-parkqwik",
     title: "ParkQwik Web Application",
-    description: "The ParkQwik Web App helps users recharge FASTag seamlessly and find nearby parking locations, providing a fast, convenient, and time-saving solution.",
+    description: "A seamless web app to help users recharge their FASTag and find nearby parking, providing a fast, convenient, and time-saving solution.",
+    tags: ["React", "Firebase", "Web App", "UI/UX"],
+    github: "#",
+    live: "#"
   },
   {
     id: "project-event-scheduler",
     title: "Event Scheduler App",
-    description: "A responsive calendar and event management system for scheduling and reminders.",
+    description: "A responsive calendar and event management system designed for intuitive scheduling, reminders, and organization.",
+    tags: ["React", "Calendar API", "State Management"],
+    github: "#",
+    live: "#"
   },
   {
     id: "project-healthcare-access",
-    title: "Healthcare Access Transformation Project",
-    description: "This project aims to improve healthcare access in underserved communities by using technology to connect users with essential medical resources.",
+    title: "Healthcare Access Transformation",
+    description: "A project aimed at improving healthcare access in underserved areas by connecting users with essential medical resources through technology.",
+    tags: ["Social Impact", "Next.js", "Healthcare"],
+    github: "#",
+    live: "#"
   },
 ];
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="py-16 md:py-24">
+    <section id="projects" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="mb-12 text-center font-headline text-3xl font-bold text-primary md:text-4xl">
-          Projects
-        </h2>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+        <div className="text-center mb-16">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            Featured <span className="text-primary">Projects</span>
+          </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
+            Here are some of the projects I've worked on, showcasing my skills in turning ideas into functional applications.
+          </p>
+        </div>
+        <div className="grid gap-8 sm:grid-cols-1 lg:grid-cols-2">
           {projects.map((project) => {
             const image = PlaceHolderImages.find(p => p.id === project.id);
             return (
-              <Card key={project.id} className="flex flex-col overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-2">
-                {image && (
-                    <div className="overflow-hidden">
-                        <Image
-                            src={image.imageUrl}
-                            alt={image.description}
-                            width={600}
-                            height={400}
-                            className="w-full object-cover"
-                            data-ai-hint={image.imageHint}
-                        />
+              <Card key={project.id} className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+                <div className="grid md:grid-cols-2">
+                    <div className="relative aspect-video md:aspect-auto overflow-hidden">
+                        {image && (
+                            <Image
+                                src={image.imageUrl}
+                                alt={image.description}
+                                fill
+                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                data-ai-hint={image.imageHint}
+                            />
+                        )}
+                        <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/70 to-transparent md:bg-gradient-to-l"></div>
                     </div>
-                )}
-                <CardHeader>
-                  <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-muted-foreground">{project.description}</p>
-                </CardContent>
-                <CardFooter className="flex justify-end gap-2">
-                  <Button variant="ghost" size="icon" asChild>
-                    <Link href="#" aria-label="GitHub repository">
-                      <Github className="h-5 w-5" />
-                    </Link>
-                  </Button>
-                  <Button variant="outline" asChild>
-                    <Link href="#">
-                      Live Demo <ExternalLink className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </CardFooter>
+                    <div className="flex flex-col p-6">
+                        <CardHeader className="p-0 mb-4">
+                            <CardTitle className="font-headline text-xl">{project.title}</CardTitle>
+                            <CardDescription className="text-muted-foreground/80 text-sm mt-2">{project.description}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="p-0 flex-grow">
+                            <div className="flex flex-wrap gap-2 mb-4">
+                                {project.tags.map(tag => (
+                                    <Badge key={tag} variant="secondary" className="bg-background border border-border">{tag}</Badge>
+                                ))}
+                            </div>
+                        </CardContent>
+                        <div className="flex justify-start gap-3 mt-4">
+                            <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
+                                <Link href={project.github} target="_blank">
+                                <Github className="mr-2 h-4 w-4" />
+                                GitHub
+                                </Link>
+                            </Button>
+                            <Button variant="outline" size="sm" asChild>
+                                <Link href={project.live} target="_blank">
+                                Live Demo <ExternalLink className="ml-2 h-4 w-4" />
+                                </Link>
+                            </Button>
+                        </div>
+                    </div>
+                </div>
               </Card>
             )
           })}
