@@ -8,57 +8,76 @@ body {
 
 @layer base {
   :root {
-    --background: 145 28% 9%; /* #1B2922 */
-    --foreground: 150 15% 95%; /* Light gray for text */
-    --card: 145 28% 11%; /* Slightly lighter than background */
-    --card-foreground: 150 15% 95%;
-    --popover: 145 28% 9%;
-    --popover-foreground: 150 15% 95%;
-    --primary: 154 21% 35%; /* #4A6958 */
-    --primary-foreground: 150 15% 95%;
-    --secondary: 147 11% 29%; /* #435146 */
-    --secondary-foreground: 150 15% 95%;
-    --muted: 147 11% 29%;
-    --muted-foreground: 150 10% 65%;
-    --accent: 147 11% 29%;
-    --accent-foreground: 150 15% 95%;
+    --background: 27 5% 24%; /* #433F39 - Black Olive */
+    --foreground: 84 43% 96%; /* #F1F7ED - Celadon */
+
+    --card: 27 5% 27%; /* Darker card */
+    --card-foreground: 84 43% 96%;
+
+    --popover: 27 5% 24%;
+    --popover-foreground: 84 43% 96%;
+
+    --primary: 88 48% 40%; /* #679436 - Fern Green */
+    --primary-foreground: 27 5% 15%;
+
+    --secondary: 90 28% 57%; /* #A1C181 - Cambridge Blue */
+    --secondary-foreground: 27 5% 15%;
+
+    --muted: 90 28% 57%;
+    --muted-foreground: 84 43% 90%;
+
+    --accent: 90 28% 62%; /* Lighter Cambridge Blue for hover */
+    --accent-foreground: 27 5% 15%;
+
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
-    --border: 147 11% 29%;
-    --input: 147 11% 29%;
-    --ring: 154 21% 35%;
-    --chart-1: 154 21% 35%;
-    --chart-2: 154 21% 45%;
-    --chart-3: 154 21% 55%;
-    --chart-4: 147 11% 40%;
-    --chart-5: 147 11% 50%;
+
+    --border: 42 27% 74%; /* #DAD2BC - Beige */
+    --input: 42 27% 74%;
+    --ring: 88 48% 40%;
+    
+    --chart-1: 88 48% 40%;
+    --chart-2: 90 28% 57%;
+    --chart-3: 88 48% 50%;
+    --chart-4: 90 28% 67%;
+    --chart-5: 42 27% 74%;
+
     --radius: 0.5rem;
   }
   .dark {
-    --background: 145 28% 9%; /* #1B2922 */
-    --foreground: 150 15% 95%;
-    --card: 145 28% 11%;
-    --card-foreground: 150 15% 95%;
-    --popover: 145 28% 9%;
-    --popover-foreground: 150 15% 95%;
-    --primary: 154 21% 35%; /* #4A6958 */
-    --primary-foreground: 150 15% 95%;
-    --secondary: 147 11% 29%; /* #435146 */
-    --secondary-foreground: 150 15% 95%;
-    --muted: 147 11% 29%;
-    --muted-foreground: 150 10% 65%;
-    --accent: 147 11% 29%;
-    --accent-foreground: 150 15% 95%;
+    --background: 27 5% 24%; /* #433F39 - Black Olive */
+    --foreground: 84 43% 96%; /* #F1F7ED - Celadon */
+
+    --card: 27 5% 27%; /* Darker card */
+    --card-foreground: 84 43% 96%;
+
+    --popover: 27 5% 24%;
+    --popover-foreground: 84 43% 96%;
+
+    --primary: 88 48% 40%; /* #679436 - Fern Green */
+    --primary-foreground: 27 5% 15%;
+
+    --secondary: 90 28% 57%; /* #A1C181 - Cambridge Blue */
+    --secondary-foreground: 27 5% 15%;
+
+    --muted: 90 28% 57%;
+    --muted-foreground: 84 43% 90%;
+
+    --accent: 90 28% 62%; /* Lighter Cambridge Blue for hover */
+    --accent-foreground: 27 5% 15%;
+
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
-    --border: 147 11% 29%;
-    --input: 147 11% 29%;
-    --ring: 154 21% 35%;
-    --chart-1: 154 21% 35%;
-    --chart-2: 154 21% 45%;
-    --chart-3: 154 21% 55%;
-    --chart-4: 147 11% 40%;
-    --chart-5: 147 11% 50%;
+
+    --border: 42 27% 74%; /* #DAD2BC - Beige */
+    --input: 42 27% 74%;
+    --ring: 88 48% 40%;
+    
+    --chart-1: 88 48% 40%;
+    --chart-2: 90 28% 57%;
+    --chart-3: 88 48% 50%;
+    --chart-4: 90 28% 67%;
+    --chart-5: 42 27% 74%;
   }
 }
 
