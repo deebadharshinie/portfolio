@@ -30,6 +30,14 @@ const projects = [
     live: "#"
   },
   {
+    id: "project-campus-connect",
+    title: "Campus Connect",
+    description: "A social platform for students to connect with peers, share notes, and stay updated on college events and announcements.",
+    tags: ["Next.js", "Social Networking", "Student Life"],
+    github: "#",
+    live: "#"
+  },
+  {
     id: "project-event-scheduler",
     title: "Event Scheduler App",
     description: "A responsive calendar and event management system designed for intuitive scheduling, reminders, and organization.",

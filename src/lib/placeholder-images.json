@@ -31,6 +31,12 @@
       "imageHint": "parking app"
     },
     {
+      "id": "project-campus-connect",
+      "description": "Interface of a social platform for students on campus.",
+      "imageUrl": "https://images.unsplash.com/photo-1628887591063-c69fce98101f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudCUyMGNvbW11bml0eXxlbnwwfHx8fDE3NjU4NzA2Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student community"
+    },
+    {
       "id": "project-event-scheduler",
       "description": "A calendar interface of an event scheduler app.",
       "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users/clwkf0s6o000008l437arnubw/projects/clxkz3t2d000408l213d22m2n/0491a92e-d007-4c45-98f5-3006aa6b83f3_2_1722424497914.jpeg",
