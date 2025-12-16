@@ -86,7 +86,7 @@ export function AchievementsSection() {
                     src={academicExcellenceImage.imageUrl}
                     alt={academicExcellenceImage.description}
                     width={600}
-                    height={800}
+                    height={400}
                     className="w-full object-cover transition-transform duration-300 hover:scale-105"
                     data-ai-hint={academicExcellenceImage.imageHint}
                   />
