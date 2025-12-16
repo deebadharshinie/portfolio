@@ -29,7 +29,7 @@ const experiences = [
     role: "Web Development Intern",
     company: "Hazzino Technology, Theni",
     period: "January 2025",
-    logo: null,
+    logo: "/image copy.png",
     description: "Completed an intensive internship focused on foundational web development skills, including designing and building web pages from scratch.",
     responsibilities: [
       "Designed and developed static web pages using HTML and CSS.",
