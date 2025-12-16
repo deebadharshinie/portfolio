@@ -53,7 +53,8 @@ export function Header() {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); 
+    // Initial check in case page is already scrolled
+    handleScroll();
     
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasMounted]);
@@ -61,7 +62,7 @@ export function Header() {
   return (
     <header className={cn(
       "sticky top-0 z-50 w-full transition-all duration-300",
-      isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
+      hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary">
