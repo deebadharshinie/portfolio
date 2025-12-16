@@ -22,8 +22,15 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("#home");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hasMounted) return;
+
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
       
@@ -34,18 +41,22 @@ export function Header() {
 
       const scrollPosition = window.scrollY + 150;
 
-      for (const section of sections) {
-        if (section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition) {
-          setActiveLink(`#${section.id}`);
-          break;
-        }
+      const activeSection = sections.find(section => {
+        return section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition;
+      });
+
+      if (activeSection) {
+        setActiveLink(`#${activeSection.id}`);
+      } else if (window.scrollY < 200) {
+        setActiveLink('#home');
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll(); 
+    
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [hasMounted]);
   
   return (
     <header className={cn(
