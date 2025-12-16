@@ -48,6 +48,13 @@ const projects = [
     tags: ["Social Impact", "Next.js", "Healthcare"],
     github: "#",
   },
+    {
+    id: "project-campus-connect-new",
+    title: "CAMPUS CONNECT",
+    description: "A social platform for students to connect with peers, share notes, and stay updated on college events and announcements.",
+    tags: ["Next.js", "Social Networking", "Student Life"],
+    github: "#",
+  },
 ];
 
 export function ProjectsSection() {
@@ -92,7 +99,7 @@ export function ProjectsSection() {
                                 ))}
                             </div>
                         </CardContent>
-                        <div className="flex justify-start gap-3 mt-4">
+                        <div className="flex justify-center gap-3 mt-4">
                             <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
                                 <Link href={project.github} target="_blank">
                                 <Github className="mr-2 h-4 w-4" />
