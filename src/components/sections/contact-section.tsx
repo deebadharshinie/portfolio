@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Phone, Mail, Send, Github, Linkedin } from "lucide-react";
+import { Phone, Mail, Send, Github, Linkedin, MapPin } from "lucide-react";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").max(50),
@@ -55,7 +55,7 @@ export function ContactSection() {
     <section id="contact" className="py-20 md:py-32 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary transition-colors hover:text-primary">
             Get In Touch
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
@@ -65,26 +65,37 @@ export function ContactSection() {
 
         <div className="grid md:grid-cols-5 gap-10 max-w-5xl mx-auto">
             <div className="md:col-span-2">
-                <h3 className="font-headline text-2xl font-semibold mb-6">Contact Information</h3>
-                <div className="space-y-6">
-                    <a href="mailto:deebadharshinie31@gmail.com" className="flex items-center gap-4 group">
-                        <div className="p-3 bg-background rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
-                            <Mail className="h-5 w-5"/>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm">Email</p>
-                            <p className="font-medium group-hover:text-primary transition-colors">deebadharshinie31@gmail.com</p>
-                        </div>
-                    </a>
-                    <div className="flex items-center gap-4">
-                        <div className="p-3 bg-background rounded-md border border-border">
-                            <Phone className="h-5 w-5"/>
-                        </div>
-                        <div>
-                            <p className="text-muted-foreground text-sm">Phone</p>
-                            <p className="font-medium">+91 (123) 456-7890</p>
-                        </div>
-                    </div>
+                <h3 className="font-headline text-2xl font-semibold mb-6">Contact Info</h3>
+                <div className="border border-border/50 rounded-lg p-6 bg-background">
+                  <div className="space-y-6">
+                      <a href="mailto:deebadharshinie31@gmail.com" className="flex items-center gap-4 group">
+                          <div className="p-3 bg-secondary rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
+                              <Mail className="h-5 w-5"/>
+                          </div>
+                          <div>
+                              <p className="text-muted-foreground text-sm">Email</p>
+                              <p className="font-medium group-hover:text-primary transition-colors">deebadharshinie31@gmail.com</p>
+                          </div>
+                      </a>
+                      <div className="flex items-center gap-4">
+                          <div className="p-3 bg-secondary rounded-md border border-border">
+                              <Phone className="h-5 w-5"/>
+                          </div>
+                          <div>
+                              <p className="text-muted-foreground text-sm">Phone</p>
+                              <p className="font-medium">+91 8608697626</p>
+                          </div>
+                      </div>
+                      <div className="flex items-center gap-4">
+                          <div className="p-3 bg-secondary rounded-md border border-border">
+                              <MapPin className="h-5 w-5"/>
+                          </div>
+                          <div>
+                              <p className="text-muted-foreground text-sm">Location</p>
+                              <p className="font-medium">Theni</p>
+                          </div>
+                      </div>
+                  </div>
                 </div>
                 <div className="mt-8 pt-6 border-t border-border">
                      <h4 className="font-semibold mb-4">Find me on</h4>
