@@ -1,3 +1,4 @@
+
 import {getApps, initializeApp, type FirebaseApp} from 'firebase/app';
 import {getAuth, type Auth} from 'firebase/auth';
 import {getFirestore, type Firestore} from 'firebase/firestore';
@@ -8,7 +9,13 @@ export function initializeFirebase(): {
   app: FirebaseApp;
   auth: Auth;
   firestore: Firestore;
-} {
+} | null {
+  // Check if Firebase config keys are provided
+  if (!firebaseConfig.apiKey) {
+    console.warn("Firebase config is missing. Contact form will be disabled.");
+    return null;
+  }
+  
   const apps = getApps();
   const app = apps.length > 0 ? apps[0] : initializeApp(firebaseConfig);
   const auth = getAuth(app);
