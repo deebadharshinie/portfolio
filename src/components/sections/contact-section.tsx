@@ -57,7 +57,7 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const firestore = useFirestore();
-  const firebaseReady = isFirebaseConfigured() && firestore;
+  const firebaseReady = isFirebaseConfigured() && !!firestore;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -70,7 +70,7 @@ export function ContactSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    if (!firebaseReady) {
+    if (!firebaseReady || !firestore) {
         toast({
             variant: "destructive",
             title: "Contact form not configured",
@@ -87,26 +87,31 @@ export function ContactSection() {
             sentAt: serverTimestamp(),
         };
         
-        await addDoc(contactsCollection, messageData);
-        
-        toast({
-            title: "Message Sent!",
-            description: "Thank you for reaching out. I'll get back to you as soon as possible.",
-        });
-        form.reset();
+        // This is an optimistic update. We don't await it.
+        addDoc(contactsCollection, messageData)
+            .then(() => {
+                toast({
+                    title: "Message Sent!",
+                    description: "Thank you for reaching out. I'll get back to you as soon as possible.",
+                });
+                form.reset();
+            })
+            .catch((serverError) => {
+                const permissionError = new FirestorePermissionError({
+                    path: contactsCollection.path,
+                    operation: 'create',
+                    requestResourceData: { ...values, sentAt: new Date() }
+                });
+                errorEmitter.emit('permission-error', permissionError);
+            });
 
-    } catch (serverError) {
-        const contactsCollection = collection(firestore, 'contacts');
-        const messageData = {
-            ...values,
-            sentAt: new Date(), 
-        };
-        const permissionError = new FirestorePermissionError({
-            path: contactsCollection.path,
-            operation: 'create',
-            requestResourceData: messageData
-        });
-        errorEmitter.emit('permission-error', permissionError);
+    } catch (error) {
+       console.error("Unexpected error during form submission setup:", error);
+       toast({
+            variant: "destructive",
+            title: "An unexpected error occurred.",
+            description: "Please try again later.",
+       });
     } finally {
         setIsSubmitting(false);
     }
@@ -239,7 +244,3 @@ export function ContactSection() {
     </section>
   );
 }
-
-    
-
-    
