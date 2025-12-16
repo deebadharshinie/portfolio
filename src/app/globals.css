@@ -8,76 +8,76 @@ body {
 
 @layer base {
   :root {
-    --background: 150 18% 14%; /* #1B2922 - Raisin Black */
-    --foreground: 120 10% 85%; /* Light gray, derived from Laurel Green */
+    --background: 224 71% 11%; /* #0B132B - Midnight Blue */
+    --foreground: 210 20% 90%; /* #DDE3E8 - Light Slate */
 
-    --card: 150 18% 16%; /* Slightly lighter than background */
-    --card-foreground: 120 10% 85%;
+    --card: 225 41% 18%; /* #1C2541 - Dark Slate Blue */
+    --card-foreground: 210 20% 90%;
 
-    --popover: 150 18% 14%;
-    --popover-foreground: 120 10% 85%;
+    --popover: 224 71% 11%;
+    --popover-foreground: 210 20% 90%;
 
-    --primary: 158 22% 35%; /* #4A6958 - Paynes Gray */
-    --primary-foreground: 120 10% 95%;
+    --primary: 215 30% 45%; /* #5C7DA3 - Steel Blue */
+    --primary-foreground: 210 20% 98%;
 
-    --secondary: 120 10% 50%; /* #728C72 - Reseda Green */
-    --secondary-foreground: 120 10% 95%;
+    --secondary: 215 30% 32%; /* #3A506B - Payne's Gray */
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 130 10% 64%; /* #8DAA91 - Cambridge Blue */
-    --muted-foreground: 150 18% 14%;
+    --muted: 215 30% 32%;
+    --muted-foreground: 210 20% 75%;
 
-    --accent: 130 10% 69%; /* Lighter Cambridge Blue for hover */
-    --accent-foreground: 150 18% 10%;
+    --accent: 215 30% 55%; /* Lighter Steel Blue for hover */
+    --accent-foreground: 210 20% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
 
-    --border: 158 22% 25%; /* Darker version of primary */
-    --input: 158 22% 25%;
-    --ring: 158 22% 35%;
+    --border: 225 41% 25%; /* Slightly lighter than card */
+    --input: 225 41% 25%;
+    --ring: 215 30% 45%;
     
-    --chart-1: 158 22% 35%;
-    --chart-2: 120 10% 50%;
-    --chart-3: 130 10% 64%;
-    --chart-4: 98 10% 67%;
-    --chart-5: 100 13% 75%;
+    --chart-1: 215 30% 45%;
+    --chart-2: 215 30% 32%;
+    --chart-3: 210 20% 75%;
+    --chart-4: 215 30% 55%;
+    --chart-5: 210 20% 90%;
 
     --radius: 0.5rem;
   }
   .dark {
-    --background: 150 18% 14%; /* #1B2922 - Raisin Black */
-    --foreground: 120 10% 85%; /* Light gray, derived from Laurel Green */
+    --background: 224 71% 11%; /* #0B132B - Midnight Blue */
+    --foreground: 210 20% 90%; /* #DDE3E8 - Light Slate */
 
-    --card: 150 18% 16%; /* Slightly lighter than background */
-    --card-foreground: 120 10% 85%;
+    --card: 225 41% 18%; /* #1C2541 - Dark Slate Blue */
+    --card-foreground: 210 20% 90%;
 
-    --popover: 150 18% 14%;
-    --popover-foreground: 120 10% 85%;
+    --popover: 224 71% 11%;
+    --popover-foreground: 210 20% 90%;
 
-    --primary: 158 22% 35%; /* #4A6958 - Paynes Gray */
-    --primary-foreground: 120 10% 95%;
+    --primary: 215 30% 45%; /* #5C7DA3 - Steel Blue */
+    --primary-foreground: 210 20% 98%;
 
-    --secondary: 120 10% 50%; /* #728C72 - Reseda Green */
-    --secondary-foreground: 120 10% 95%;
+    --secondary: 215 30% 32%; /* #3A506B - Payne's Gray */
+    --secondary-foreground: 210 20% 98%;
 
-    --muted: 130 10% 64%; /* #8DAA91 - Cambridge Blue */
-    --muted-foreground: 150 18% 14%;
+    --muted: 215 30% 32%;
+    --muted-foreground: 210 20% 75%;
 
-    --accent: 130 10% 69%; /* Lighter Cambridge Blue for hover */
-    --accent-foreground: 150 18% 10%;
+    --accent: 215 30% 55%; /* Lighter Steel Blue for hover */
+    --accent-foreground: 210 20% 98%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 20% 98%;
 
-    --border: 158 22% 25%; /* Darker version of primary */
-    --input: 158 22% 25%;
-    --ring: 158 22% 35%;
+    --border: 225 41% 25%; /* Slightly lighter than card */
+    --input: 225 41% 25%;
+    --ring: 215 30% 45%;
     
-    --chart-1: 158 22% 35%;
-    --chart-2: 120 10% 50%;
-    --chart-3: 130 10% 64%;
-    --chart-4: 98 10% 67%;
-    --chart-5: 100 13% 75%;
+    --chart-1: 215 30% 45%;
+    --chart-2: 215 30% 32%;
+    --chart-3: 210 20% 75%;
+    --chart-4: 215 30% 55%;
+    --chart-5: 210 20% 90%;
   }
 }
 
