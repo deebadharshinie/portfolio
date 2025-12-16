@@ -49,10 +49,10 @@ export function HeroSection() {
       </div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:px-6">
         <div className="space-y-4 max-w-4xl">
-          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          <h1 className="font-serif text-5xl font-bold tracking-tight text-foreground sm:text-6xl">
             DEEBA DHARSHINIE G K
           </h1>
-          <p className="mx-auto max-w-3xl text-xl font-bold font-serif text-primary md:text-2xl min-h-[64px] md:min-h-[36px]">
+          <p className="mx-auto max-w-3xl text-2xl font-bold font-serif text-primary md:text-3xl min-h-[64px] md:min-h-[40px]">
             {displayedTitle}
             <span className="animate-ping">|</span>
           </p>
