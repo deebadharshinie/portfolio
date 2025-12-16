@@ -225,7 +225,6 @@ export function ContactSection() {
                                         <Textarea placeholder="How can I help you?" {...field} rows={5} className="bg-secondary focus-visible:ring-primary"/>
                                     </FormControl>
                                     <FormMessage />
-                                    </Ite
                                     </FormItem>
                                 )}
                                 />
