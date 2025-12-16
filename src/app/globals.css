@@ -7,7 +7,7 @@
     --background: 240 10% 4%; /* Very Dark Grey */
     --foreground: 210 40% 98%;
 
-    --card: 240 6% 10%; /* Slightly lighter grey for cards */
+    --card: 220 30% 12%; /* Navy Blue for cards */
     --card-foreground: 210 40% 98%;
 
     --popover: 240 10% 4%;
@@ -16,10 +16,10 @@
     --primary: 175 60% 45%; /* Vibrant Teal */
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 240 6% 8%; /* Slightly lighter grey for sections */
+    --secondary: 220 30% 10%; /* Slightly darker Navy Blue for sections */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 240 6% 8%;
+    --muted: 220 30% 10%;
     --muted-foreground: 215 20% 65%;
 
     --accent: 217 33% 25%; /* Kept original accent for hover */
@@ -28,8 +28,8 @@
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 6% 10%;
-    --input: 240 6% 10%;
+    --border: 220 30% 12%;
+    --input: 220 30% 12%;
     --ring: 175 60% 45%;
     
     --chart-1: 175 60% 45%;
@@ -44,7 +44,7 @@
     --background: 240 10% 4%; /* Very Dark Grey */
     --foreground: 210 40% 98%;
 
-    --card: 240 6% 10%; /* Slightly lighter grey for cards */
+    --card: 220 30% 12%; /* Navy Blue for cards */
     --card-foreground: 210 40% 98%;
 
     --popover: 240 10% 4%;
@@ -53,10 +53,10 @@
     --primary: 175 60% 45%; /* Vibrant Teal */
     --primary-foreground: 210 40% 98%;
 
-    --secondary: 240 6% 8%; /* Slightly lighter grey for sections */
+    --secondary: 220 30% 10%; /* Slightly darker Navy Blue for sections */
     --secondary-foreground: 210 40% 98%;
 
-    --muted: 240 6% 8%;
+    --muted: 220 30% 10%;
     --muted-foreground: 215 20% 65%;
 
     --accent: 217 33% 25%; /* Kept original accent for hover */
@@ -65,8 +65,8 @@
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 240 6% 10%;
-    --input: 240 6% 10%;
+    --border: 220 30% 12%;
+    --input: 220 30% 12%;
     --ring: 175 60% 45%;
     
     --chart-1: 175 60% 45%;
