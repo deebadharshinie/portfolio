@@ -39,7 +39,7 @@ export function HeroSection() {
           </h1>
           <div className="relative mx-auto text-3xl font-bold font-serif text-primary md:text-4xl h-12 overflow-hidden">
             <div className="absolute inset-0 transition-transform duration-1000" style={{ transform: `translateY(-${currentTitleIndex * 100}%)` }}>
-              {titles.map((title, index) => (
+              {titles.map((title) => (
                 <div key={title} className="flex h-12 items-center justify-center">
                   <span>{title}</span>
                 </div>
