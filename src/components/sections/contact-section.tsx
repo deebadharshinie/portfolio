@@ -19,6 +19,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, Send, Github, Linkedin, MapPin } from "lucide-react";
+import { useFirestore } from "@/firebase";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError } from "@/firebase/errors";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").max(50),
@@ -46,6 +50,7 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -58,15 +63,40 @@ export function ContactSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsSubmitting(false);
+    if (!firestore) {
+        toast({
+            variant: "destructive",
+            title: "Uh oh! Something went wrong.",
+            description: "Could not connect to the database. Please try again later.",
+        });
+        setIsSubmitting(false);
+        return;
+    }
 
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for reaching out. I'll get back to you as soon as possible.",
-    });
-    form.reset();
+    const contactsCollection = collection(firestore, 'contacts');
+    const messageData = {
+        ...values,
+        sentAt: serverTimestamp(),
+    };
+    
+    addDoc(contactsCollection, messageData)
+        .then(() => {
+            toast({
+                title: "Message Sent!",
+                description: "Thank you for reaching out. I'll get back to you as soon as possible.",
+            });
+            form.reset();
+        })
+        .catch(async (serverError) => {
+            const permissionError = new FirestorePermissionError({
+                path: contactsCollection.path,
+                operation: 'create',
+                requestResourceData: messageData
+            });
+            errorEmitter.emit('permission-error', permissionError);
+        }).finally(() => {
+            setIsSubmitting(false);
+        });
   }
 
   return (
