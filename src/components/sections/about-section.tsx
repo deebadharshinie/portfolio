@@ -3,8 +3,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { CheckCircle } from "lucide-react";
 
-const avatarImage = PlaceHolderImages.find(p => p.id === 'avatar');
-
 const strengths = [
     "Motivated & Disciplined",
     "Continuous Learner",
@@ -18,18 +16,16 @@ export function AboutSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
-                 {avatarImage && (
-                    <div className="relative aspect-square rounded-xl overflow-hidden shadow-2xl shadow-primary/10 group">
-                         <Image
-                            src={avatarImage.imageUrl}
-                            alt={avatarImage.description}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            data-ai-hint={avatarImage.imageHint}
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
-                    </div>
-                )}
+                <div className="relative aspect-square rounded-xl overflow-hidden shadow-2xl shadow-primary/10 group">
+                     <Image
+                        src="/dd.png"
+                        alt="A professional portrait of Deeba Dharshinie."
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        data-ai-hint="professional portrait"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
+                </div>
             </div>
           <div className="md:col-span-3">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
