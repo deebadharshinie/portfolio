@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -16,7 +17,7 @@ export function AboutSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
-                <div className="relative aspect-square rounded-xl overflow-hidden shadow-2xl shadow-primary/10 group">
+                <div className="relative aspect-square rounded-full overflow-hidden shadow-2xl shadow-primary/10 group">
                      <Image
                         src="/dd.png"
                         alt="A professional portrait of Deeba Dharshinie."
