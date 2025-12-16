@@ -2,10 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: 'Times New Roman', Times, serif;
-}
-
 @layer base {
   :root {
     --background: 224 71% 11%; /* #0B132B - Midnight Blue */
