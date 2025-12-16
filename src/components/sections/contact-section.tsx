@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -96,19 +97,19 @@ export function ContactSection() {
                           </div>
                       </div>
                   </div>
-                </div>
-                <div className="mt-8 pt-6 border-t border-border">
+                  <div className="mt-8 pt-6 border-t border-border flex flex-col items-center">
                      <h4 className="font-semibold mb-4">Find me on</h4>
                      <div className="flex items-center gap-4">
-                        <a href="https://www.linkedin.com/in/deeba-dharshinie-8971132a4" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
+                        <a href="https://www.linkedin.com/in/deeba-dharshinie-8971132a4" target="_blank" rel="noopener noreferrer" className="p-3 bg-secondary rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
                             <Linkedin className="h-5 w-5" />
                             <span className="sr-only">LinkedIn</span>
                         </a>
-                        <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" className="p-3 bg-background rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
+                        <a href="https://github.com/deebadharshinie" target="_blank" rel="noopener noreferrer" className="p-3 bg-secondary rounded-md border border-border hover:border-primary hover:text-primary transition-colors">
                             <Github className="h-5 w-5" />
                             <span className="sr-only">GitHub</span>
                         </a>
                     </div>
+                </div>
                 </div>
             </div>
             <div className="md:col-span-3">
