@@ -46,7 +46,7 @@ const projects = [
     title: "Healthcare Access Transformation",
     description: "A project aimed at improving healthcare access in underserved areas by connecting users with essential medical resources through technology.",
     tags: ["Social Impact", "Next.js", "Healthcare"],
-    github: "#",
+    github: "https://github.com/deebadharshinie/mediconnect",
   },
 ];
 
