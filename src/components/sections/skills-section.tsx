@@ -1,15 +1,11 @@
 
 import React from "react";
-import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Code2, Users, BrainCircuit, Clock, Database, GitBranch, Cpu, ShieldCheck, Smartphone, Settings } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-const htmlCssLogo = PlaceHolderImages.find(p => p.id === 'html-css-logo');
 
 const skillsData = {
   technical: [
-    { name: "HTML5 & CSS3", icon: htmlCssLogo ? <Image src={htmlCssLogo.imageUrl} alt="HTML5 & CSS3" width={24} height={24} data-ai-hint={htmlCssLogo.imageHint} /> : <Code2 />, level: "Advanced" },
+    { name: "HTML5 & CSS3", icon: <Code2 />, level: "Advanced" },
     { name: "JavaScript (ES6+)", icon: <Code2 />, level: "Intermediate" },
     { name: "React & Next.js", icon: <Code2 />, level: "Intermediate" },
     { name: "Java", icon: <Cpu />, level: "Intermediate" },
@@ -50,10 +46,7 @@ export function SkillsSection() {
                 {skillsData.technical.map((skill) => (
                   <div key={skill.name} className="flex items-center gap-3 group">
                     <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
-                      {React.isValidElement(skill.icon) && skill.icon.type !== Image ? 
-                        React.cloneElement(skill.icon, { className: "h-6 w-6 text-primary" }) : 
-                        skill.icon
-                      }
+                      {React.cloneElement(skill.icon, { className: "h-6 w-6 text-primary" })}
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground">{skill.name}</h4>
