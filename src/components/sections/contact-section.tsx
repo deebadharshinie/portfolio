@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState } from "react";
@@ -73,36 +74,42 @@ export function ContactSection() {
         toast({
             variant: "destructive",
             title: "Contact form not configured",
-            description: "The contact form is not yet connected to a database.",
+            description: "The contact form is not yet connected to a database. Please add Firebase credentials.",
         });
         setIsSubmitting(false);
         return;
     }
 
-    const contactsCollection = collection(firestore, 'contacts');
-    const messageData = {
-        ...values,
-        sentAt: serverTimestamp(),
-    };
-    
-    addDoc(contactsCollection, messageData)
-        .then(() => {
-            toast({
-                title: "Message Sent!",
-                description: "Thank you for reaching out. I'll get back to you as soon as possible.",
-            });
-            form.reset();
-        })
-        .catch(async (serverError) => {
-            const permissionError = new FirestorePermissionError({
-                path: contactsCollection.path,
-                operation: 'create',
-                requestResourceData: messageData
-            });
-            errorEmitter.emit('permission-error', permissionError);
-        }).finally(() => {
-            setIsSubmitting(false);
+    try {
+        const contactsCollection = collection(firestore, 'contacts');
+        const messageData = {
+            ...values,
+            sentAt: serverTimestamp(),
+        };
+        
+        await addDoc(contactsCollection, messageData);
+        
+        toast({
+            title: "Message Sent!",
+            description: "Thank you for reaching out. I'll get back to you as soon as possible.",
         });
+        form.reset();
+
+    } catch (serverError) {
+        const contactsCollection = collection(firestore, 'contacts');
+        const messageData = {
+            ...values,
+            sentAt: new Date(), 
+        };
+        const permissionError = new FirestorePermissionError({
+            path: contactsCollection.path,
+            operation: 'create',
+            requestResourceData: messageData
+        });
+        errorEmitter.emit('permission-error', permissionError);
+    } finally {
+        setIsSubmitting(false);
+    }
   }
 
   return (
@@ -232,5 +239,7 @@ export function ContactSection() {
     </section>
   );
 }
+
+    
 
     
