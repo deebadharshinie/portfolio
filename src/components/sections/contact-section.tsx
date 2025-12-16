@@ -23,12 +23,17 @@ import { useFirestore } from "@/firebase";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { errorEmitter } from "@/firebase/error-emitter";
 import { FirestorePermissionError } from "@/firebase/errors";
+import { firebaseConfig } from "@/firebase/config";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").max(50),
   email: z.string().email("Invalid email address."),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500),
 });
+
+const isFirebaseConfigured = () => {
+    return firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId;
+}
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -51,6 +56,7 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const firestore = useFirestore();
+  const firebaseReady = isFirebaseConfigured() && firestore;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -63,11 +69,11 @@ export function ContactSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    if (!firestore) {
+    if (!firebaseReady) {
         toast({
             variant: "destructive",
-            title: "Uh oh! Something went wrong.",
-            description: "Could not connect to the database. Please try again later.",
+            title: "Contact form not configured",
+            description: "The contact form is not yet connected to a database.",
         });
         setIsSubmitting(false);
         return;
@@ -211,10 +217,11 @@ export function ContactSection() {
                                     </FormItem>
                                 )}
                                 />
-                                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                                <Button type="submit" className="w-full" disabled={isSubmitting || !firebaseReady}>
                                 {isSubmitting ? "Sending..." : "Send Message"}
                                 {!isSubmitting && <Send className="ml-2 h-4 w-4" />}
                                 </Button>
+                                {!firebaseReady && <p className="text-xs text-center text-muted-foreground mt-2">Contact form is not fully configured.</p>}
                             </form>
                         </Form>
                     </CardContent>
@@ -225,3 +232,5 @@ export function ContactSection() {
     </section>
   );
 }
+
+    
