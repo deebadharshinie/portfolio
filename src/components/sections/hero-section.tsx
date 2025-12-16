@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Send } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const titles = [
   "Aspiring Full-Stack Developer",
@@ -18,32 +19,14 @@ const homeContent = {
 
 export function HeroSection() {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
-  const [displayedTitle, setDisplayedTitle] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const handleTyping = () => {
-      const fullTitle = titles[currentTitleIndex];
-      
-      if (isDeleting) {
-        setDisplayedTitle(fullTitle.substring(0, displayedTitle.length - 1));
-      } else {
-        setDisplayedTitle(fullTitle.substring(0, displayedTitle.length + 1));
-      }
+    const interval = setInterval(() => {
+      setCurrentTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
+    }, 3000); // Change title every 3 seconds
 
-      if (!isDeleting && displayedTitle === fullTitle) {
-        setTimeout(() => setIsDeleting(true), 2000); // Pause before deleting
-      } else if (isDeleting && displayedTitle === "") {
-        setIsDeleting(false);
-        setCurrentTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
-      }
-    };
-
-    const typingSpeed = isDeleting ? 50 : 150;
-    const typingTimeout = setTimeout(handleTyping, typingSpeed);
-
-    return () => clearTimeout(typingTimeout);
-  }, [displayedTitle, isDeleting, currentTitleIndex]);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section id="home" className="relative min-h-[calc(100vh-5rem)] w-full flex items-center justify-center py-20 bg-background">
@@ -54,16 +37,29 @@ export function HeroSection() {
           <h1 className="font-serif text-5xl font-bold tracking-tight text-foreground sm:text-5xl">
             DEEBA DHARSHINIE G K
           </h1>
-          <p className="mx-auto max-w-3xl text-3xl font-bold font-serif text-primary md:text-4xl min-h-[64px] md:min-h-[48px]">
-            {displayedTitle}
-            <span className="animate-ping">|</span>
-          </p>
+          <div className="relative mx-auto text-3xl font-bold font-serif text-primary md:text-4xl min-h-[64px] md:min-h-[48px] overflow-hidden">
+            {titles.map((title, index) => (
+              <span
+                key={title}
+                className={cn(
+                  "absolute inset-0 transition-all duration-1000",
+                  index === currentTitleIndex ? "opacity-100 translate-y-0" : "opacity-0",
+                  index < currentTitleIndex ? "-translate-y-full" : "translate-y-full"
+                )}
+                style={{
+                  transitionDelay: index === currentTitleIndex ? "250ms" : "0ms",
+                }}
+              >
+                {title}
+              </span>
+            ))}
+          </div>
         </div>
         <p className="max-w-3xl text-muted-foreground/80">
           {homeContent.description}
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Button asChild size="lg" variant="secondary">
+            <Button asChild size="lg" variant="ghost" className="bg-accent text-accent-foreground hover:bg-accent/80">
                 <Link href="#projects">
                     View Projects <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
