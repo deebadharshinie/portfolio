@@ -15,9 +15,8 @@ export function HeroSection() {
       </div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:px-6">
         <div className="space-y-4 max-w-4xl">
-          <p className="text-primary font-medium font-headline tracking-widest uppercase">Deeba Dharshinie</p>
-          <h1 className="font-headline text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
-            Building Digital Experiences
+          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+            DEEBA DHARSHINIE G K
           </h1>
           <p className="mx-auto max-w-2xl text-lg text-muted-foreground md:text-xl">
             {homeContent.title}
