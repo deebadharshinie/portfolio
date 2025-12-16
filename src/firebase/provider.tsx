@@ -11,7 +11,6 @@ import type {FirebaseApp} from 'firebase/app';
 import type {Auth} from 'firebase/auth';
 import type {Firestore} from 'firebase/firestore';
 
-import {FirebaseClientProvider} from './client-provider';
 import {errorEmitter} from './error-emitter';
 
 interface FirebaseContextType {
@@ -49,12 +48,6 @@ export function FirebaseProvider({
 
   if (error) {
     throw error;
-  }
-
-  // If the provider is used on the server, we need to wrap the children
-  // with the client provider. This will only run on the client.
-  if (typeof window === 'undefined') {
-    return <FirebaseClientProvider>{children}</FirebaseClientProvider>;
   }
 
   return (
