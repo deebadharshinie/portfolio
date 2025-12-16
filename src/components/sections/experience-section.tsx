@@ -73,7 +73,7 @@ export function ExperienceSection() {
                 <div className="flex-1">
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-2">
                         <CardTitle className="font-headline text-xl text-primary">{exp.role}</CardTitle>
-                        <Badge variant="outline" className="mt-2 sm:mt-0 border-primary/30 text-primary-foreground bg-primary/20">{exp.period}</Badge>
+                        <Badge variant="outline" className="mt-2 sm:mt-0 border-primary/30 text-foreground bg-primary/20">{exp.period}</Badge>
                     </div>
                     <CardDescription className="mb-4">{exp.company}</CardDescription>
                     <ul className="space-y-2">

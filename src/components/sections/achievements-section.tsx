@@ -84,7 +84,7 @@ export function AchievementsSection() {
                 </p>
                 <div className="flex flex-wrap gap-2">
                     {certifications.map((cert) => (
-                    <Badge key={cert} variant="outline" className="text-sm py-1 px-3 border-primary/30 text-primary-foreground bg-primary/20 hover:bg-primary/30">
+                    <Badge key={cert} variant="outline" className="text-sm py-1 px-3 border-primary/30 text-foreground bg-primary/20 hover:bg-primary/30">
                         {cert}
                     </Badge>
                     ))}

@@ -52,7 +52,7 @@ export function Header() {
       isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="text-lg font-semibold font-headline text-primary transition-transform hover:scale-105">
+        <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-transform hover:scale-105 hover:text-primary">
           DEEBA DHARSHINIE GK
         </Link>
         <nav className="hidden md:flex items-center gap-1">
