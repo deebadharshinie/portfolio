@@ -40,7 +40,7 @@ const projects = [
     title: "Event Scheduler App",
     description: "A responsive calendar and event management system designed for intuitive scheduling, reminders, and organization.",
     tags: ["React", "Calendar API", "State Management"],
-    github: "#",
+    github: "https://github.com/Akshaya-Shri/studio",
   },
   {
     id: "project-healthcare-access",
