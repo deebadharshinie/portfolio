@@ -52,7 +52,7 @@ export function HeroSection() {
           <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             DEEBA DHARSHINIE G K
           </h1>
-          <p className="mx-auto max-w-2xl text-lg font-bold text-muted-foreground md:text-xl min-h-[56px] md:min-h-[32px]">
+          <p className="mx-auto max-w-3xl text-xl font-bold font-serif text-primary md:text-2xl min-h-[64px] md:min-h-[36px]">
             {displayedTitle}
             <span className="animate-ping">|</span>
           </p>
