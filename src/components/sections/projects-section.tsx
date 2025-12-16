@@ -52,7 +52,7 @@ export function ProjectsSection() {
     <section id="projects" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary transition-colors">
             Featured Projects
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
@@ -79,7 +79,7 @@ export function ProjectsSection() {
                     </div>
                     <div className="flex flex-col p-6">
                         <CardHeader className="p-0 mb-4">
-                            <CardTitle className="font-headline text-xl">{project.title}</CardTitle>
+                            <CardTitle className="font-headline text-xl text-primary">{project.title}</CardTitle>
                             <CardDescription className="text-muted-foreground/80 text-sm mt-2">{project.description}</CardDescription>
                         </CardHeader>
                         <CardContent className="p-0 flex-grow">
