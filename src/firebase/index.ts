@@ -10,9 +10,9 @@ export function initializeFirebase(): {
   auth: Auth;
   firestore: Firestore;
 } | null {
-  // Check if Firebase config keys are provided
-  if (!firebaseConfig.apiKey) {
-    console.warn("Firebase config is missing. Contact form will be disabled.");
+  // Check if Firebase config keys are provided before initializing
+  if (!firebaseConfig || !firebaseConfig.apiKey) {
+    console.warn("Firebase config is missing. Firebase-dependent features will be disabled.");
     return null;
   }
   
