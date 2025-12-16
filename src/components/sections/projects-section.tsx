@@ -8,7 +8,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Github, ExternalLink } from "lucide-react";
+import { Github } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
 
@@ -19,7 +19,6 @@ const projects = [
     description: "An advanced system for translating English audio and video content into multiple languages using Machine Learning and Deep Learning models.",
     tags: ["Machine Learning", "Deep Learning", "AI", "Python"],
     github: "https://github.com/deebadharshinie/audio-video-translation",
-    live: "#"
   },
   {
     id: "project-parkqwik",
@@ -27,7 +26,6 @@ const projects = [
     description: "A seamless web app to help users recharge their FASTag and find nearby parking, providing a fast, convenient, and time-saving solution.",
     tags: ["React", "Firebase", "Web App", "UI/UX"],
     github: "#",
-    live: "#"
   },
   {
     id: "project-campus-connect",
@@ -35,7 +33,6 @@ const projects = [
     description: "A social platform for students to connect with peers, share notes, and stay updated on college events and announcements.",
     tags: ["Next.js", "Social Networking", "Student Life"],
     github: "#",
-    live: "#"
   },
   {
     id: "project-event-scheduler",
@@ -43,7 +40,6 @@ const projects = [
     description: "A responsive calendar and event management system designed for intuitive scheduling, reminders, and organization.",
     tags: ["React", "Calendar API", "State Management"],
     github: "#",
-    live: "#"
   },
   {
     id: "project-healthcare-access",
@@ -51,7 +47,6 @@ const projects = [
     description: "A project aimed at improving healthcare access in underserved areas by connecting users with essential medical resources through technology.",
     tags: ["Social Impact", "Next.js", "Healthcare"],
     github: "#",
-    live: "#"
   },
 ];
 
@@ -102,11 +97,6 @@ export function ProjectsSection() {
                                 <Link href={project.github} target="_blank">
                                 <Github className="mr-2 h-4 w-4" />
                                 GitHub
-                                </Link>
-                            </Button>
-                            <Button variant="outline" size="sm" asChild>
-                                <Link href={project.live} target="_blank">
-                                Live Demo <ExternalLink className="ml-2 h-4 w-4" />
                                 </Link>
                             </Button>
                         </div>
