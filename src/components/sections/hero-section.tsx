@@ -37,22 +37,14 @@ export function HeroSection() {
           <h1 className="font-serif text-5xl font-bold tracking-tight text-foreground sm:text-5xl">
             DEEBA DHARSHINIE G K
           </h1>
-          <div className="relative mx-auto text-3xl font-bold font-serif text-primary md:text-4xl min-h-[64px] md:min-h-[48px] overflow-hidden">
-            {titles.map((title, index) => (
-              <span
-                key={title}
-                className={cn(
-                  "absolute inset-0 transition-all duration-1000",
-                  index === currentTitleIndex ? "opacity-100 translate-y-0" : "opacity-0",
-                  index < currentTitleIndex ? "-translate-y-full" : "translate-y-full"
-                )}
-                style={{
-                  transitionDelay: index === currentTitleIndex ? "250ms" : "0ms",
-                }}
-              >
-                {title}
-              </span>
-            ))}
+          <div className="relative mx-auto text-3xl font-bold font-serif text-primary md:text-4xl h-12 overflow-hidden">
+            <div className="absolute inset-0 transition-transform duration-1000" style={{ transform: `translateY(-${currentTitleIndex * 100}%)` }}>
+              {titles.map((title) => (
+                <div key={title} className="flex h-12 items-center justify-center">
+                  <span>{title}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
         <p className="max-w-3xl text-muted-foreground/80">
