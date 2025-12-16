@@ -2,6 +2,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, Send } from "lucide-react";
 
 const titles = [
   "Aspiring Full-Stack Developer",
@@ -57,6 +60,18 @@ export function HeroSection() {
         <p className="max-w-3xl text-muted-foreground/80">
           {homeContent.description}
         </p>
+        <div className="flex flex-col sm:flex-row items-center gap-4">
+            <Button asChild size="lg">
+                <Link href="#projects">
+                    View Projects <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+                <Link href="#contact">
+                    Contact Me <Send className="ml-2 h-5 w-5" />
+                </Link>
+            </Button>
+        </div>
       </div>
     </section>
   );
