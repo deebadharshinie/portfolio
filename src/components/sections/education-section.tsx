@@ -1,5 +1,5 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
-import { GraduationCap } from "lucide-react";
+import { GraduationCap, School, BookOpen } from "lucide-react";
 
 const educationData = [
   {
@@ -7,18 +7,21 @@ const educationData = [
     institution: "Nadar Saraswati College of Engineering and Technology, Theni",
     period: "2023 – 2027",
     details: "CGPA: 8.7 (Up to 4th Semester)",
+    icon: <GraduationCap className="h-8 w-8 text-primary" />,
   },
   {
     degree: "Higher Secondary Certificate (HSC)",
     institution: "St. Agnes Girls Higher Secondary School, Theni",
     period: "2021 – 2023",
     details: "Percentage: 83.6%",
+    icon: <School className="h-8 w-8 text-primary" />,
   },
   {
     degree: "Secondary School (SSLC)",
     institution: "St. Agnes Girls Higher Secondary School, Theni",
     period: "2016 – 2021",
     details: "Result: All Pass",
+    icon: <BookOpen className="h-8 w-8 text-primary" />,
   },
 ];
 
@@ -35,32 +38,21 @@ export function EducationSection() {
             </p>
         </div>
 
-        <div className="relative max-w-3xl mx-auto">
-          <div className="absolute left-1/2 top-0 h-full w-0.5 -translate-x-1/2 bg-border/50"></div>
-          
+        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {educationData.map((edu, index) => (
-            <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
-                <div className="flex items-center justify-center w-1/2 md:w-2/5">
-                  <Card className="w-full bg-background border-border/50 shadow-lg transition-all duration-300 group-hover:border-primary/50 group-hover:shadow-primary/10 group-hover:shadow-lg">
-                    <CardHeader>
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <p className="font-semibold text-primary mb-1">{edu.period}</p>
-                          <CardTitle className="font-headline text-lg leading-tight">{edu.degree}</CardTitle>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <CardDescription>{edu.institution}</CardDescription>
-                      <p className="mt-2 text-sm text-foreground font-medium">{edu.details}</p>
-                    </CardContent>
-                  </Card>
-                </div>
-                <div className="absolute left-1/2 -translate-x-1/2 -translate-y-4 md:translate-y-0 flex items-center justify-center">
-                    <div className="h-4 w-4 rounded-full bg-primary ring-8 ring-secondary group-hover:ring-primary/20 transition-all duration-300"></div>
-                </div>
-                <div className="w-1/2 md:w-2/5"></div>
-            </div>
+            <Card key={index} className="bg-background border-border/50 text-center flex flex-col items-center p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/10">
+              <div className="p-4 bg-primary/10 rounded-full mb-4">
+                {edu.icon}
+              </div>
+              <CardHeader className="p-0">
+                <p className="font-semibold text-primary mb-1 text-sm">{edu.period}</p>
+                <CardTitle className="font-headline text-lg leading-tight">{edu.degree}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-0 mt-2 flex-grow flex flex-col justify-center">
+                <CardDescription className="text-sm">{edu.institution}</CardDescription>
+                <p className="mt-2 text-sm text-foreground font-medium">{edu.details}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
