@@ -49,7 +49,7 @@ export function HeroSection() {
       </div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:px-6">
         <div className="space-y-4 max-w-4xl">
-          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+          <h1 className="font-serif text-4xl font-bold tracking-tight text-foreground sm:text-5xl md:text-6xl">
             DEEBA DHARSHINIE G K
           </h1>
           <p className="mx-auto max-w-2xl text-lg font-bold text-muted-foreground md:text-xl min-h-[56px] md:min-h-[32px]">
