@@ -1,11 +1,16 @@
+"use client";
+
 import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { useState, useEffect } from "react";
 
-type FooterProps = {
-  year: number;
-};
+export function Footer() {
+  const [year, setYear] = useState(new Date().getFullYear());
 
-export function Footer({ year }: FooterProps) {
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="w-full border-t border-border/50 bg-background">
       <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 py-8 md:flex-row md:px-6">

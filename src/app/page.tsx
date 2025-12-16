@@ -1,3 +1,4 @@
+
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -10,7 +11,6 @@ import { AchievementsSection } from "@/components/sections/achievements-section"
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default function Home() {
-  const currentYear = new Date().getFullYear();
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -24,7 +24,7 @@ export default function Home() {
         <AchievementsSection />
         <ContactSection />
       </main>
-      <Footer year={currentYear} />
+      <Footer />
     </div>
   );
 }
