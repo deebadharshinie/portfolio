@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -74,7 +75,7 @@ export function ProjectsSection() {
                                 src={image.imageUrl}
                                 alt={image.description}
                                 fill
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                className="object-contain transition-transform duration-500 group-hover:scale-105 p-4"
                                 data-ai-hint={image.imageHint}
                             />
                         )}
