@@ -104,15 +104,15 @@ export function ContactSection() {
                               <p className="font-medium">+91 8608697626</p>
                           </div>
                       </div>
-                      <div className="flex items-center gap-4">
-                          <div className="p-3 bg-secondary rounded-md border border-border">
+                      <a href="https://www.google.com/maps/search/45,Adaikalam+Compound,Church+Street,Royappanpatti,Theni-625526+map+location/@9.7756996,77.3174767,14z/data=!3m1!4b1?entry=ttu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                          <div className="p-3 bg-secondary rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
                               <MapPin className="h-5 w-5"/>
                           </div>
                           <div>
                               <p className="text-muted-foreground text-sm">Location</p>
-                              <p className="font-medium">Theni</p>
+                              <p className="font-medium group-hover:text-primary transition-colors">Theni</p>
                           </div>
-                      </div>
+                      </a>
                   </div>
                   <div className="mt-8 pt-6 border-t border-border flex flex-col items-center flex-grow justify-center">
                      <h4 className="font-semibold mb-4">Find me on</h4>
