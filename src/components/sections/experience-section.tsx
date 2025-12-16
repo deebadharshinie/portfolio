@@ -16,7 +16,7 @@ const experiences = [
     role: "Frontend Development Intern",
     company: "PARKQwik",
     period: "Ongoing",
-    logo: "/image.png",
+    logoId: "parkqwik-logo",
     description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
     responsibilities: [
       "Developed and refined UI components using modern web technologies.",
@@ -29,7 +29,7 @@ const experiences = [
     role: "Web Development Intern",
     company: "Hazzino Technology, Theni",
     period: "January 2025",
-    logo: "/image copy.png",
+    logoId: "hazzino-logo",
     description: "Completed an intensive internship focused on foundational web development skills, including designing and building web pages from scratch.",
     responsibilities: [
       "Designed and developed static web pages using HTML and CSS.",
@@ -54,16 +54,18 @@ export function ExperienceSection() {
         </div>
         <div className="mx-auto max-w-4xl space-y-12">
           {experiences.map((exp, index) => {
+            const logoImage = PlaceHolderImages.find(p => p.id === exp.logoId);
             return (
               <Card key={index} className="flex flex-col sm:flex-row gap-6 p-6 bg-secondary border-border/50 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="flex items-center justify-center w-20 h-20 shrink-0 bg-background rounded-lg border border-border">
-                   {exp.logo ? (
+                   {logoImage ? (
                         <Image
-                          src={exp.logo}
+                          src={logoImage.imageUrl}
                           alt={`${exp.company} logo`}
                           width={48}
                           height={48}
                           className="rounded-md object-contain"
+                          data-ai-hint={logoImage.imageHint}
                         />
                       ) : (
                         <Briefcase className="h-8 w-8 text-primary" />

@@ -63,8 +63,20 @@
     {
       "id": "parkqwik-logo",
       "description": "ParkQwik company logo.",
-      "imageUrl": "https://storage.googleapis.com/studiopaper-dev.appspot.com/users%2Fclwkf0s6o000008l437arnubw%2Fprojects%2Fclxkz3t2d000408l213d22m2n%2F9ee3228d-1941-4797-a72e-c755f949826a_2_1722432298715.jpeg",
+      "imageUrl": "/image.png",
       "imageHint": "company logo"
+    },
+    {
+      "id": "hazzino-logo",
+      "description": "Hazzino Technology company logo.",
+      "imageUrl": "/image copy.png",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "html-css-logo",
+      "description": "HTML5 and CSS3 logos.",
+      "imageUrl": "/image copy 2.png",
+      "imageHint": "html css"
     }
   ]
 }
