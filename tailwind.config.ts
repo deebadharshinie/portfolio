@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['var(--font-body)', 'sans-serif'],
-        headline: ['var(--font-headline)', 'serif'],
+        body: ['Times New Roman', 'serif'],
+        headline: ['Times New Roman', 'serif'],
         code: ['monospace'],
         serif: ['Times New Roman', 'serif'],
       },
