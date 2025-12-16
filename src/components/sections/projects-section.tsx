@@ -15,8 +15,8 @@ import { Badge } from "@/components/ui/badge";
 const projects = [
   {
     id: "project-translation-system",
-    title: "AI-Powered Translation System",
-    description: "An advanced system for translating English audio and video content into multiple languages using Machine Learning and Deep Learning models.",
+    title: "Audio Video Translation and Image description",
+    description: "An advanced system for translating English audio and video content into multiple languages and generating image descriptions using Machine Learning and Deep Learning models.",
     tags: ["Machine Learning", "Deep Learning", "AI", "Python"],
     github: "https://github.com/deebadharshinie/audio-video-translation",
   },
