@@ -45,7 +45,7 @@ export function HeroSection() {
   return (
     <section id="home" className="relative min-h-[calc(100vh-5rem)] w-full flex items-center justify-center py-20 bg-background">
       <div className="absolute inset-0 bg-background -z-10">
-        <div className="absolute inset-0 bg-grid-slate-900/[0.3] [mask-image:radial-gradient(ellipse_at_center,white,transparent_50%)]" />
+        <div className="absolute inset-0 bg-transparent" />
       </div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:px-6">
         <div className="space-y-4 max-w-4xl">
