@@ -1,3 +1,4 @@
+
 import {
   Card,
   CardContent,
@@ -15,7 +16,7 @@ const experiences = [
     role: "Frontend Development Intern",
     company: "PARKQwik",
     period: "Ongoing",
-    logo: "parkqwik-logo",
+    logo: "/image.png",
     description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
     responsibilities: [
       "Developed and refined UI components using modern web technologies.",
@@ -53,18 +54,16 @@ export function ExperienceSection() {
         </div>
         <div className="mx-auto max-w-4xl space-y-12">
           {experiences.map((exp, index) => {
-            const logoImage = exp.logo ? PlaceHolderImages.find(p => p.id === exp.logo) : null;
             return (
               <Card key={index} className="flex flex-col sm:flex-row gap-6 p-6 bg-secondary border-border/50 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="flex items-center justify-center w-20 h-20 shrink-0 bg-background rounded-lg border border-border">
-                   {logoImage ? (
+                   {exp.logo ? (
                         <Image
-                          src={logoImage.imageUrl}
+                          src={exp.logo}
                           alt={`${exp.company} logo`}
                           width={48}
                           height={48}
                           className="rounded-md object-contain"
-                          data-ai-hint={logoImage.imageHint}
                         />
                       ) : (
                         <Briefcase className="h-8 w-8 text-primary" />
