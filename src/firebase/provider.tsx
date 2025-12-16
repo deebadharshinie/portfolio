@@ -31,9 +31,9 @@ export function FirebaseProvider({
   ...props
 }: {
   children: ReactNode;
-  app?: FirebaseApp;
-  auth?: Auth;
-  firestore?: Firestore;
+  app?: FirebaseApp | null;
+  auth?: Auth | null;
+  firestore?: Firestore | null;
 }) {
   const [error, setError] = useState<Error | null>(null);
 
@@ -52,17 +52,17 @@ export function FirebaseProvider({
   }
 
   // If the provider is used on the server, we need to wrap the children
-  // with the client provider.
-  if (!props.app || !props.auth || !props.firestore) {
+  // with the client provider. This will only run on the client.
+  if (typeof window === 'undefined') {
     return <FirebaseClientProvider>{children}</FirebaseClientProvider>;
   }
 
   return (
     <FirebaseContext.Provider
       value={{
-        app: props.app,
-        auth: props.auth,
-        firestore: props.firestore,
+        app: props.app ?? null,
+        auth: props.auth ?? null,
+        firestore: props.firestore ?? null,
       }}
     >
       {children}

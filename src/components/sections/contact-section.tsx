@@ -87,31 +87,30 @@ export function ContactSection() {
             sentAt: serverTimestamp(),
         };
         
-        // This is an optimistic update. We don't await it.
-        addDoc(contactsCollection, messageData)
-            .then(() => {
-                toast({
-                    title: "Message Sent!",
-                    description: "Thank you for reaching out. I'll get back to you as soon as possible.",
-                });
-                form.reset();
-            })
-            .catch((serverError) => {
-                const permissionError = new FirestorePermissionError({
-                    path: contactsCollection.path,
-                    operation: 'create',
-                    requestResourceData: { ...values, sentAt: new Date() }
-                });
-                errorEmitter.emit('permission-error', permissionError);
-            });
+        await addDoc(contactsCollection, messageData)
+        
+        toast({
+            title: "Message Sent!",
+            description: "Thank you for reaching out. I'll get back to you as soon as possible.",
+        });
+        form.reset();
 
-    } catch (error) {
-       console.error("Unexpected error during form submission setup:", error);
-       toast({
-            variant: "destructive",
-            title: "An unexpected error occurred.",
-            description: "Please try again later.",
-       });
+    } catch (serverError: any) {
+        if (serverError.code === 'permission-denied') {
+            const permissionError = new FirestorePermissionError({
+                path: `contacts`,
+                operation: 'create',
+                requestResourceData: { ...values, sentAt: new Date() }
+            });
+            errorEmitter.emit('permission-error', permissionError);
+        } else {
+            console.error("Unexpected error during form submission:", serverError);
+            toast({
+                variant: "destructive",
+                title: "An unexpected error occurred.",
+                description: "Please try again later.",
+            });
+        }
     } finally {
         setIsSubmitting(false);
     }
@@ -226,6 +225,7 @@ export function ContactSection() {
                                         <Textarea placeholder="How can I help you?" {...field} rows={5} className="bg-secondary focus-visible:ring-primary"/>
                                     </FormControl>
                                     <FormMessage />
+                                    </Ite
                                     </FormItem>
                                 )}
                                 />
