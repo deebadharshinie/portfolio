@@ -72,7 +72,7 @@ export function Header() {
           ))}
           <div className="w-px h-6 bg-border mx-2"></div>
           <Button asChild variant="ghost" size="sm" className="hover:bg-primary/10 hover:text-primary">
-            <a href="/GK_DEEBA_DHARSHINIE_RESUME(1).pdf" target="_blank" rel="noopener noreferrer">
+            <a href="/GK_DEEBA_DHARSHINIE_RESUME.pdf" target="_blank" rel="noopener noreferrer">
               Resume <Download className="ml-2 h-4 w-4" />
             </a>
           </Button>
@@ -107,7 +107,7 @@ export function Header() {
               </Link>
             ))}
             <Button asChild variant="outline" className="w-full mt-2">
-              <a href="/GK_DEEBA_DHARSHINIE_RESUME(1).pdf" target="_blank" rel="noopener noreferrer">
+              <a href="/GK_DEEBA_DHARSHINIE_RESUME.pdf" target="_blank" rel="noopener noreferrer">
                 Resume <Download className="ml-2 h-4 w-4" />
               </a>
             </Button>
