@@ -25,7 +25,7 @@ const projects = [
     title: "ParkQwik Web Application",
     description: "A seamless web app to help users recharge their FASTag and find nearby parking, providing a fast, convenient, and time-saving solution.",
     tags: ["React", "Firebase", "Web App", "UI/UX"],
-    github: "#",
+    github: "https://github.com/deebadharshinie/parqwiq.git",
   },
   {
     id: "project-campus-connect",
