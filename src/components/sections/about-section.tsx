@@ -32,8 +32,8 @@ export function AboutSection() {
                 )}
             </div>
           <div className="md:col-span-3">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 transition-colors hover:text-primary">
-              About <span className="text-primary">Me</span>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
+              About Me
             </h2>
             <p className="text-muted-foreground text-lg mb-6">
               I am a motivated and disciplined engineering student with a strong passion for web development and software engineering. I believe in learning by doing and continuously improving my technical skills through projects, internships, and self-study. Despite challenges, I remain focused on my career goals and committed to becoming a capable and confident developer.

@@ -27,6 +27,7 @@ const formSchema = z.object({
 
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -54,8 +55,8 @@ export function ContactSection() {
     <section id="contact" className="py-20 md:py-32 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold transition-colors hover:text-primary">
-            Get In <span className="text-primary">Touch</span>
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">
+            Get In Touch
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
             I'm currently seeking new opportunities and would love to hear from you. Whether you have a question or just want to connect, feel free to reach out.

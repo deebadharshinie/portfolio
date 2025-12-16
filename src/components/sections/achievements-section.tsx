@@ -38,8 +38,8 @@ export function AchievementsSection() {
     <section id="achievements" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
-          <h2 className="font-headline text-3xl md:text-4xl font-bold transition-colors hover:text-primary">
-            Achievements & <span className="text-primary">Certifications</span>
+          <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary">
+            Achievements & Certifications
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
             A showcase of my competitive successes, academic awards, and certified skills.
@@ -76,7 +76,7 @@ export function AchievementsSection() {
         <Card className="mt-12 bg-secondary border-border/50">
             <CardHeader className="flex flex-row items-center gap-4">
                 <ShieldCheck className="h-8 w-8 text-primary" />
-                <CardTitle className="font-headline text-2xl transition-colors hover:text-primary">Professional Certifications</CardTitle>
+                <CardTitle className="font-headline text-2xl text-primary">Professional Certifications</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="mb-4 text-muted-foreground">
