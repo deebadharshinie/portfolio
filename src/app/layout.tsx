@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark !scroll-smooth">
       <head/>
-      <body className="font-serif bg-background antialiased">
+      <body className="bg-background antialiased">
         <FirebaseProvider>{children}</FirebaseProvider>
         <Toaster />
       </body>
