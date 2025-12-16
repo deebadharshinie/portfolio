@@ -43,7 +43,7 @@ export function HeroSection() {
   }, [displayedTitle, isDeleting, currentTitleIndex]);
 
   return (
-    <section id="home" className="relative min-h-[calc(100vh-5rem)] w-full flex items-center justify-center py-20">
+    <section id="home" className="relative min-h-[calc(100vh-5rem)] w-full flex items-center justify-center py-20 bg-background">
       <div className="absolute inset-0 bg-background -z-10">
         <div className="absolute inset-0 bg-grid-slate-900/[0.3] [mask-image:radial-gradient(ellipse_at_center,white,transparent_50%)]" />
       </div>
