@@ -10,6 +10,7 @@ import { AchievementsSection } from "@/components/sections/achievements-section"
 import { ContactSection } from "@/components/sections/contact-section";
 
 export default function Home() {
+  const currentYear = new Date().getFullYear();
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -23,7 +24,7 @@ export default function Home() {
         <AchievementsSection />
         <ContactSection />
       </main>
-      <Footer />
+      <Footer year={currentYear} />
     </div>
   );
 }
