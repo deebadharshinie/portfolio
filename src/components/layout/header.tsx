@@ -53,7 +53,7 @@ export function Header() {
       isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-transform hover:scale-105 hover:text-primary-hover">
+        <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary-hover">
           DEEBA DHARSHINIE GK
         </Link>
         <nav className="hidden md:flex items-center gap-1">
@@ -71,7 +71,7 @@ export function Header() {
             </Link>
           ))}
           <div className="w-px h-6 bg-border mx-2"></div>
-          <Button asChild variant="ghost" size="sm" className="hover:bg-primary/10 hover:text-primary">
+          <Button asChild variant="ghost" size="sm" className="hover:bg-primary/20 hover:text-primary">
             <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
               Resume <Download className="ml-2 h-4 w-4" />
             </a>
@@ -106,7 +106,7 @@ export function Header() {
                 {link.label}
               </Link>
             ))}
-            <Button asChild variant="outline" className="w-full mt-2">
+            <Button asChild variant="outline" className="w-full mt-2 hover:bg-primary/20 hover:text-primary hover:border-primary/50">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
                 Resume <Download className="ml-2 h-4 w-4" />
               </a>
