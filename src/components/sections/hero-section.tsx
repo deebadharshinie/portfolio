@@ -50,7 +50,7 @@ export function HeroSection() {
        <div className="absolute inset-0 -z-10 h-full w-full bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(30,41,59,0.3),rgba(255,255,255,0))]"></div>
       <div className="container mx-auto flex h-full flex-col items-center justify-center gap-8 px-4 text-center md:px-6">
         <div className="space-y-4 max-w-4xl">
-          <h1 className="font-serif text-5xl font-bold tracking-tight text-foreground sm:text-5xl">
+          <h1 className="font-serif text-5xl font-bold tracking-tight text-white sm:text-5xl">
             DEEBA DHARSHINIE G K
           </h1>
           <h2 className="text-3xl font-bold font-serif text-primary md:text-4xl h-12">
