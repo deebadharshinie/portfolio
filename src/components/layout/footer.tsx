@@ -6,7 +6,7 @@ export function Footer() {
     <footer className="w-full border-t border-border/50 bg-background">
       <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 py-8 md:flex-row md:px-6">
         <div className="text-center md:text-left">
-          <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-transform hover:scale-105 hover:text-primary">
+          <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-transform hover:scale-105 hover:text-primary-hover">
             DEEBA DHARSHINIE GK
           </Link>
           <p className="mt-2 text-sm text-muted-foreground">
