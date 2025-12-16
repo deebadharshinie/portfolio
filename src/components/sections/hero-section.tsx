@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Send } from "lucide-react";
-import { cn } from "@/lib/utils";
 
 const titles = [
   "Aspiring Full-Stack Developer",
@@ -18,15 +17,32 @@ const homeContent = {
 };
 
 export function HeroSection() {
-  const [currentTitleIndex, setCurrentTitleIndex] = useState(0);
+  const [titleIndex, setTitleIndex] = useState(0);
+  const [displayedTitle, setDisplayedTitle] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
-    }, 3000); // Change title every 3 seconds
+    const handleTyping = () => {
+      const currentTitle = titles[titleIndex];
+      if (isDeleting) {
+        setDisplayedTitle(currentTitle.substring(0, displayedTitle.length - 1));
+      } else {
+        setDisplayedTitle(currentTitle.substring(0, displayedTitle.length + 1));
+      }
 
-    return () => clearInterval(interval);
-  }, []);
+      if (!isDeleting && displayedTitle === currentTitle) {
+        setTimeout(() => setIsDeleting(true), 2000);
+      } else if (isDeleting && displayedTitle === "") {
+        setIsDeleting(false);
+        setTitleIndex((prevIndex) => (prevIndex + 1) % titles.length);
+      }
+    };
+
+    const typingSpeed = isDeleting ? 100 : 150;
+    const timeout = setTimeout(handleTyping, typingSpeed);
+
+    return () => clearTimeout(timeout);
+  }, [displayedTitle, isDeleting, titleIndex]);
 
   return (
     <section id="home" className="relative min-h-[calc(100vh-5rem)] w-full flex items-center justify-center py-20 bg-background">
@@ -37,15 +53,10 @@ export function HeroSection() {
           <h1 className="font-serif text-5xl font-bold tracking-tight text-foreground sm:text-5xl">
             DEEBA DHARSHINIE G K
           </h1>
-          <div className="relative mx-auto text-3xl font-bold font-serif text-primary md:text-4xl h-12 overflow-hidden">
-            <div className="absolute inset-0 transition-transform duration-1000" style={{ transform: `translateY(-${currentTitleIndex * 100}%)` }}>
-              {titles.map((title) => (
-                <div key={title} className="flex h-12 items-center justify-center">
-                  <span>{title}</span>
-                </div>
-              ))}
-            </div>
-          </div>
+          <h2 className="text-3xl font-bold font-serif text-primary md:text-4xl h-12">
+            <span className="inline-block align-middle">{displayedTitle}</span>
+            <span className="inline-block w-1 h-10 ml-1 bg-primary animate-pulse"></span>
+          </h2>
         </div>
         <p className="max-w-3xl text-muted-foreground/80">
           {homeContent.description}
