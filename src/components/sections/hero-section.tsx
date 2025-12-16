@@ -61,7 +61,7 @@ export function HeroSection() {
           {homeContent.description}
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4">
-            <Button asChild size="lg">
+            <Button asChild size="lg" variant="secondary">
                 <Link href="#projects">
                     View Projects <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
