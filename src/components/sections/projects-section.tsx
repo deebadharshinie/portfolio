@@ -50,7 +50,7 @@ const projects = [
   },
     {
     id: "project-campus-connect-new",
-    title: "CAMPUS CONNECT",
+    title: "Campus Connect",
     description: "A social platform for students to connect with peers, share notes, and stay updated on college events and announcements.",
     tags: ["Next.js", "Social Networking", "Student Life"],
     github: "#",
