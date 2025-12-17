@@ -58,7 +58,7 @@ export function HeroSection() {
             <span className="inline-block w-1 h-10 ml-1 bg-primary animate-pulse"></span>
           </h2>
         </div>
-        <p className="max-w-3xl text-muted-foreground/80">
+        <p className="max-w-3xl text-muted-foreground/80 font-sans">
           {homeContent.description}
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4">

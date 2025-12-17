@@ -10,10 +10,12 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['Times New Roman', 'serif'],
+        serif: ['Times New Roman', 'serif'],
+        mono: ['monospace'],
         body: ['Times New Roman', 'serif'],
         headline: ['Times New Roman', 'serif'],
         code: ['monospace'],
-        serif: ['Times New Roman', 'serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
