@@ -36,7 +36,7 @@ export function AboutSection() {
                     </div>
                 </Card>
             </div>
-          <div className="md:col-span-3">
+          <div  id="about"className="md:col-span-3">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
               About Me
             </h2>

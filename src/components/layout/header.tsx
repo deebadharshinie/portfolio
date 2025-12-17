@@ -32,11 +32,17 @@ export function Header() {
     e.preventDefault();
     const targetId = href.replace(/.*#/, "");
     const targetElement = document.getElementById(targetId);
+
     if (targetElement) {
-      targetElement.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
+      const headerOffset = 80; // height of the sticky header
+      const elementPosition = targetElement.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth"
       });
+
       // Manually update URL hash
       if (history.pushState) {
         history.pushState(null, "", href);
@@ -53,14 +59,17 @@ export function Header() {
       setIsScrolled(window.scrollY > 20);
       
       const sections = navLinks.map(link => {
-        const element = document.querySelector(link.href);
+        const element = document.getElementById(link.href.substring(1));
         return element as HTMLElement;
       }).filter(Boolean);
 
       const scrollPosition = window.scrollY + 150;
 
       const activeSection = sections.find(section => {
-        return section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition;
+        if (section) {
+          return section.offsetTop <= scrollPosition && (section.offsetTop + section.offsetHeight) > scrollPosition;
+        }
+        return false;
       });
 
       if (activeSection) {
