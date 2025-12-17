@@ -1,6 +1,7 @@
 
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
+import { Card } from "@/components/ui/card";
 
 const strengths = [
     "Motivated & Disciplined",
@@ -15,17 +16,19 @@ export function AboutSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
-                <div className="relative aspect-square rounded-full overflow-hidden shadow-2xl shadow-primary/10 group">
-                    <Image
-                        src="/ddimage.png"
-                        alt="A professional portrait of Deeba Dharshinie."
-                        fill
-                        className="object-cover group-hover:scale-105 transition-transform duration-500"
-                        data-ai-hint="professional portrait"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
-                </div>
+                <Card className="bg-background/50 p-2 shadow-2xl shadow-primary/10 group">
+                    <div className="relative aspect-square rounded-full overflow-hidden">
+                        <Image
+                            src="/profile.jpg"
+                            alt="A professional portrait of Deeba Dharshinie."
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-ai-hint="professional portrait"
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
+                    </div>
+                </Card>
             </div>
           <div className="md:col-span-3">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
