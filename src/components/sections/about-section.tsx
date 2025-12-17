@@ -1,7 +1,10 @@
 
+"use client";
+
 import Image from "next/image";
 import { CheckCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { useImageModal } from "@/context/ImageModalContext";
 
 const strengths = [
     "Motivated & Disciplined",
@@ -11,15 +14,18 @@ const strengths = [
 ];
 
 export function AboutSection() {
+  const { openModal } = useImageModal();
+  const imageUrl = "/about.png";
+
   return (
     <section id="about" className="py-20 md:py-32 bg-secondary">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
                 <Card className="bg-background/50 p-2 shadow-2xl shadow-primary/10 group overflow-hidden">
-                    <div className="relative w-full">
+                    <div className="relative w-full cursor-pointer" onClick={() => openModal(imageUrl)}>
                         <Image
-                            src="/about.png"
+                            src={imageUrl}
                             alt="A professional portrait of Deeba Dharshinie."
                             width={600}
                             height={400}

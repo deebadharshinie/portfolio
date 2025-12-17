@@ -1,4 +1,6 @@
 
+"use client";
+
 import {
   Card,
   CardContent,
@@ -10,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Briefcase, Check } from "lucide-react";
 import Image from "next/image";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { useImageModal } from "@/context/ImageModalContext";
 
 const experiences = [
   {
@@ -41,6 +44,8 @@ const experiences = [
 ];
 
 export function ExperienceSection() {
+  const { openModal } = useImageModal();
+
   return (
     <section id="experience" className="py-20 md:py-32">
       <div className="container mx-auto px-4 md:px-6">
@@ -59,14 +64,16 @@ export function ExperienceSection() {
               <Card key={index} className="flex flex-col sm:flex-row gap-6 p-6 bg-secondary border-border/50 overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="flex items-center justify-center w-20 h-20 shrink-0 bg-background rounded-lg border border-border">
                    {logoImage ? (
-                        <Image
-                          src={logoImage.imageUrl}
-                          alt={`${exp.company} logo`}
-                          width={48}
-                          height={48}
-                          className="rounded-md object-contain"
-                          data-ai-hint={logoImage.imageHint}
-                        />
+                        <div className="cursor-pointer" onClick={() => openModal(logoImage.imageUrl)}>
+                          <Image
+                            src={logoImage.imageUrl}
+                            alt={`${exp.company} logo`}
+                            width={48}
+                            height={48}
+                            className="rounded-md object-contain"
+                            data-ai-hint={logoImage.imageHint}
+                          />
+                        </div>
                       ) : (
                         <Briefcase className="h-8 w-8 text-primary" />
                       )}
