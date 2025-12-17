@@ -19,7 +19,7 @@ export function AboutSection() {
             <div className="md:col-span-2">
                 <div className="relative aspect-square rounded-full overflow-hidden shadow-2xl shadow-primary/10 group">
                      <Image
-                        src="/dd.png"
+                        src="/ddimage.png"
                         alt="A professional portrait of Deeba Dharshinie."
                         fill
                         className="object-cover group-hover:scale-105 transition-transform duration-500"
