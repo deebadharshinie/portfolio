@@ -17,14 +17,14 @@ export function AboutSection() {
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
                 <Card className="bg-background/50 p-2 shadow-2xl shadow-primary/10 group overflow-hidden">
-                    <div className="relative aspect-square">
+                    <div className="relative">
                         <Image
                             src="/about.png"
                             alt="A professional portrait of Deeba Dharshinie."
-                            fill
-                            className="object-contain group-hover:scale-105 transition-transform duration-500 rounded-md"
+                            width={500}
+                            height={500}
+                            className="object-cover w-full h-auto group-hover:scale-105 transition-transform duration-500 rounded-md"
                             data-ai-hint="professional portrait"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
                     </div>
