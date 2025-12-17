@@ -6,7 +6,7 @@ import { ImageModalProvider } from "@/context/ImageModalContext";
 import { ImageModal } from "@/components/common/ImageModal";
 
 export const metadata: Metadata = {
-  title: "FolioForge | Your Professional Portfolio",
+  title: "deebadharshinie_portfolio",
   description: "A professional portfolio for an aspiring Full-Stack Developer.",
 };
 
