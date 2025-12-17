@@ -20,21 +20,12 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, Send, Github, Linkedin, MapPin } from "lucide-react";
-import { useFirestore } from "@/firebase";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import { errorEmitter } from "@/firebase/error-emitter";
-import { FirestorePermissionError } from "@/firebase/errors";
-import { firebaseConfig } from "@/firebase/config";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").max(50),
   email: z.string().email("Invalid email address."),
   message: z.string().min(10, "Message must be at least 10 characters.").max(500),
 });
-
-const isFirebaseConfigured = () => {
-    return firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId;
-}
 
 const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
     <svg
@@ -56,8 +47,6 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
-  const firestore = useFirestore();
-  const firebaseReady = isFirebaseConfigured() && !!firestore;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -70,60 +59,23 @@ export function ContactSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    if (!firebaseReady || !firestore) {
-        toast({
-            variant: "destructive",
-            title: "Contact form not configured",
-            description: "The contact form is not yet connected to a database. Please add Firebase credentials.",
-        });
-        setIsSubmitting(false);
-        return;
-    }
+    
+    const subject = encodeURIComponent(`Contact Form Message from ${values.name}`);
+    const body = encodeURIComponent(
+      `Name: ${values.name}\n\nEmail: ${values.email}\n\nMessage:\n${values.message}`
+    );
+    const mailtoLink = `mailto:deebadharshinie31@gmail.com?subject=${subject}&body=${body}`;
 
-    try {
-        const contactsCollection = collection(firestore, 'contacts');
-        const messageData = {
-            ...values,
-            sentAt: serverTimestamp(),
-        };
-        
-        addDoc(contactsCollection, messageData)
-          .catch(async (serverError) => {
-            if (serverError.code === 'permission-denied') {
-                const permissionError = new FirestorePermissionError({
-                    path: `contacts`,
-                    operation: 'create',
-                    requestResourceData: { ...values, sentAt: new Date() }
-                });
-                errorEmitter.emit('permission-error', permissionError);
-            } else {
-                console.error("Unexpected error during form submission:", serverError);
-                toast({
-                    variant: "destructive",
-                    title: "An unexpected error occurred.",
-                    description: "Please try again later.",
-                });
-            }
-        });
-        
-        toast({
-            title: "Message Sent!",
-            description: "Thank you for reaching out. I'll get back to you as soon as possible.",
-        });
-        form.reset();
+    // Open the user's default email client
+    window.location.href = mailtoLink;
+    
+    toast({
+        title: "Email Client Opened",
+        description: "Your email application has been opened to send the message.",
+    });
 
-    } catch (error) {
-        // This outer catch is for synchronous errors in the onSubmit function itself,
-        // though most errors will be caught by the .catch() on addDoc.
-        console.error("Error setting up form submission:", error);
-        toast({
-            variant: "destructive",
-            title: "An unexpected error occurred.",
-            description: "Please try again later.",
-        });
-    } finally {
-        setIsSubmitting(false);
-    }
+    form.reset();
+    setIsSubmitting(false);
   }
 
   return (
@@ -238,11 +190,10 @@ export function ContactSection() {
                                     </FormItem>
                                 )}
                                 />
-                                <Button type="submit" className="w-full" disabled={isSubmitting || !firebaseReady}>
-                                {isSubmitting ? "Sending..." : "Send Message"}
+                                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                                {isSubmitting ? "Opening Email..." : "Send Message"}
                                 {!isSubmitting && <Send className="ml-2 h-4 w-4" />}
                                 </Button>
-                                {!firebaseReady && <p className="text-xs text-center text-muted-foreground mt-2">Contact form is not fully configured.</p>}
                             </form>
                         </Form>
                     </CardContent>
