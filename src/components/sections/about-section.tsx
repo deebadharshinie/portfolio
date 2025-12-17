@@ -1,7 +1,5 @@
 
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { CheckCircle } from "lucide-react";
 
 const strengths = [
@@ -11,8 +9,6 @@ const strengths = [
     "Committed to Growth"
 ];
 
-const avatarImage = PlaceHolderImages.find(p => p.id === 'avatar');
-
 export function AboutSection() {
   return (
     <section id="about" className="py-20 md:py-32 bg-secondary">
@@ -20,15 +16,14 @@ export function AboutSection() {
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
                 <div className="relative aspect-square rounded-full overflow-hidden shadow-2xl shadow-primary/10 group">
-                     {avatarImage && (
-                        <Image
-                            src={avatarImage.imageUrl}
-                            alt={avatarImage.description}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            data-ai-hint={avatarImage.imageHint}
-                        />
-                     )}
+                    <Image
+                        src="/ddimage.png"
+                        alt="A professional portrait of Deeba Dharshinie."
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        data-ai-hint="professional portrait"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent"></div>
                 </div>
             </div>
