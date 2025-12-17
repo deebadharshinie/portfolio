@@ -87,7 +87,24 @@ export function ContactSection() {
             sentAt: serverTimestamp(),
         };
         
-        await addDoc(contactsCollection, messageData)
+        addDoc(contactsCollection, messageData)
+          .catch(async (serverError) => {
+            if (serverError.code === 'permission-denied') {
+                const permissionError = new FirestorePermissionError({
+                    path: `contacts`,
+                    operation: 'create',
+                    requestResourceData: { ...values, sentAt: new Date() }
+                });
+                errorEmitter.emit('permission-error', permissionError);
+            } else {
+                console.error("Unexpected error during form submission:", serverError);
+                toast({
+                    variant: "destructive",
+                    title: "An unexpected error occurred.",
+                    description: "Please try again later.",
+                });
+            }
+        });
         
         toast({
             title: "Message Sent!",
@@ -95,22 +112,15 @@ export function ContactSection() {
         });
         form.reset();
 
-    } catch (serverError: any) {
-        if (serverError.code === 'permission-denied') {
-            const permissionError = new FirestorePermissionError({
-                path: `contacts`,
-                operation: 'create',
-                requestResourceData: { ...values, sentAt: new Date() }
-            });
-            errorEmitter.emit('permission-error', permissionError);
-        } else {
-            console.error("Unexpected error during form submission:", serverError);
-            toast({
-                variant: "destructive",
-                title: "An unexpected error occurred.",
-                description: "Please try again later.",
-            });
-        }
+    } catch (error) {
+        // This outer catch is for synchronous errors in the onSubmit function itself,
+        // though most errors will be caught by the .catch() on addDoc.
+        console.error("Error setting up form submission:", error);
+        toast({
+            variant: "destructive",
+            title: "An unexpected error occurred.",
+            description: "Please try again later.",
+        });
     } finally {
         setIsSubmitting(false);
     }
@@ -142,15 +152,15 @@ export function ContactSection() {
                               <p className="font-medium group-hover:text-primary transition-colors">deebadharshinie31@gmail.com</p>
                           </div>
                       </a>
-                      <div className="flex items-center gap-4">
-                          <div className="p-3 bg-secondary rounded-md border border-border">
-                              <Phone className="h-5 w-5"/>
+                      <a href="https://wa.me/918608697626" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                          <div className="p-3 bg-secondary rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
+                              <WhatsAppIcon className="h-5 w-5"/>
                           </div>
                           <div>
-                              <p className="text-muted-foreground text-sm">Phone</p>
-                              <p className="font-medium">+91 8608697626</p>
+                              <p className="text-muted-foreground text-sm">WhatsApp</p>
+                              <p className="font-medium group-hover:text-primary transition-colors">+91 8608697626</p>
                           </div>
-                      </div>
+                      </a>
                       <a href="https://www.google.com/maps/search/45,Adaikalam+Compound,Church+Street,Royappanpatti,Theni-625526+map+location/@9.7756996,77.3174767,14z/data=!3m1!4b1?entry=ttu" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
                           <div className="p-3 bg-secondary rounded-md border border-border group-hover:border-primary group-hover:text-primary transition-colors">
                               <MapPin className="h-5 w-5"/>
