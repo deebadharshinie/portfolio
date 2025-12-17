@@ -19,7 +19,7 @@ export function AboutSection() {
                 <Card className="bg-background/50 p-2 shadow-2xl shadow-primary/10 group overflow-hidden">
                     <div className="relative aspect-square">
                         <Image
-                            src="/profile.jpg"
+                            src="/about.png"
                             alt="A professional portrait of Deeba Dharshinie."
                             fill
                             className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-md"
