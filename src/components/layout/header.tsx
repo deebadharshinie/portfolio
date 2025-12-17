@@ -58,6 +58,13 @@ export function Header() {
     
     return () => window.removeEventListener("scroll", handleScroll);
   }, [hasMounted]);
+
+  const handleLinkClick = (href: string) => {
+    setActiveLink(href);
+    if (isOpen) {
+      setIsOpen(false);
+    }
+  };
   
   return (
     <header className={cn(
@@ -65,7 +72,7 @@ export function Header() {
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
-        <Link href="#home" className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary">
+        <Link href="#home" onClick={() => handleLinkClick('#home')} className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary">
           DEEBA DHARSHINIE GK
         </Link>
         <nav className="hidden md:flex items-center gap-1">
@@ -73,7 +80,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              onClick={() => setActiveLink(link.href)}
+              onClick={() => handleLinkClick(link.href)}
               className={cn(
                 "px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary hover:bg-accent",
                 activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
@@ -106,10 +113,7 @@ export function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                onClick={() => {
-                    setIsOpen(false);
-                    setActiveLink(link.href);
-                }}
+                onClick={() => handleLinkClick(link.href)}
                 className={cn(
                   "text-base font-medium text-center py-3 rounded-md transition-colors hover:bg-accent",
                   activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
