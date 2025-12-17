@@ -83,6 +83,9 @@
   * {
     @apply border-border;
   }
+  html {
+    cursor: url('/minion-cursor.png'), auto;
+  }
   body {
     @apply bg-background text-foreground;
   }
