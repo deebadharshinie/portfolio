@@ -22,7 +22,7 @@ export function AboutSection() {
                             src="/about.png"
                             alt="A professional portrait of Deeba Dharshinie."
                             fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-500 rounded-md"
+                            className="object-contain group-hover:scale-105 transition-transform duration-500 rounded-md"
                             data-ai-hint="professional portrait"
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         />
