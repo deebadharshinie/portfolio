@@ -99,7 +99,7 @@ export function Header() {
       "sticky top-0 z-50 w-full transition-all duration-300",
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+      <div className="flex h-16 items-center justify-between px-4 md:px-6">
         <div className="flex-none">
           <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')}>
               <Image 
@@ -111,27 +111,29 @@ export function Header() {
               />
           </Link>
         </div>
-        <nav className="hidden md:flex items-center gap-1 justify-center">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
-              className={cn(
-                "px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary hover:bg-accent",
-                activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="w-px h-6 bg-border mx-2"></div>
-          <Button asChild variant="ghost" size="sm" className="hover:bg-primary/20 hover:text-primary">
-            <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-              Resume <Download className="ml-2 h-4 w-4" />
-            </a>
-          </Button>
-        </nav>
+        <div className="flex-1 flex justify-center">
+            <nav className="hidden md:flex items-center gap-1 justify-center">
+            {navLinks.map((link) => (
+                <Link
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                className={cn(
+                    "px-3 py-2 rounded-md text-sm font-medium transition-colors hover:text-primary hover:bg-accent",
+                    activeLink === link.href ? "text-primary bg-accent" : "text-muted-foreground"
+                )}
+                >
+                {link.label}
+                </Link>
+            ))}
+            <div className="w-px h-6 bg-border mx-2"></div>
+            <Button asChild variant="ghost" size="sm" className="hover:bg-primary/20 hover:text-primary">
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                Resume <Download className="ml-2 h-4 w-4" />
+                </a>
+            </Button>
+            </nav>
+        </div>
         <div className="flex-none md:hidden">
             <Button
             variant="ghost"
