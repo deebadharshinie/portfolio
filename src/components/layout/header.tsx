@@ -99,9 +99,7 @@ export function Header() {
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary">
-          DEEBA DHARSHINIE GK
-        </Link>
+        <div className="flex-1"></div>
         <nav className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <Link
@@ -123,15 +121,16 @@ export function Header() {
             </a>
           </Button>
         </nav>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          <span className="sr-only">Toggle menu</span>
-        </Button>
+        <div className="flex-1 flex justify-end md:hidden">
+            <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsOpen(!isOpen)}
+            >
+            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <span className="sr-only">Toggle menu</span>
+            </Button>
+        </div>
       </div>
       {isOpen && (
         <div className="md:hidden bg-background/95 backdrop-blur-sm pb-4">
