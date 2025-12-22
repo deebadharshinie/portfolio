@@ -100,7 +100,7 @@ export function Header() {
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <div className="flex items-center justify-start flex-1">
+        <div className="flex-none">
           <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')}>
               <Image 
                 src="/dd logo.avif" 
@@ -132,7 +132,7 @@ export function Header() {
             </a>
           </Button>
         </nav>
-        <div className="flex-1 flex justify-end md:hidden">
+        <div className="flex-none md:hidden">
             <Button
             variant="ghost"
             size="icon"
