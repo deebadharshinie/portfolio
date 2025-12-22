@@ -18,8 +18,8 @@ export function AboutSection() {
   const imageUrl = "/about.png";
 
   return (
-    <section id="about" className="py-20 md:py-32 bg-secondary">
-      <div className="container mx-auto px-4 md:px-6">
+    <section  className="py-20 md:py-32 bg-secondary">
+      <div id="about" className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
                 <Card className="bg-background/50 p-2 shadow-2xl shadow-primary/10 group overflow-hidden">
@@ -36,7 +36,7 @@ export function AboutSection() {
                     </div>
                 </Card>
             </div>
-          <div  id="about"className="md:col-span-3">
+          <div  className="md:col-span-3">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
               About Me
             </h2>

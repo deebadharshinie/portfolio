@@ -34,7 +34,7 @@ export function Header() {
     const targetElement = document.getElementById(targetId);
 
     if (targetElement) {
-      const headerOffset = 80; // height of the sticky header
+      const headerOffset = 64; // height of the sticky header
       const elementPosition = targetElement.getBoundingClientRect().top;
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
@@ -98,7 +98,7 @@ export function Header() {
       "sticky top-0 z-50 w-full transition-all duration-300",
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
-      <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="text-lg font-semibold font-headline text-foreground transition-colors hover:text-primary">
           DEEBA DHARSHINIE GK
         </Link>
