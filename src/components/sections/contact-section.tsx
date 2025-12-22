@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useState } from "react";
@@ -20,6 +19,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, Send, Github, Linkedin, MapPin } from "lucide-react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { useFirestore } from "@/firebase";
+import { errorEmitter } from "@/firebase/error-emitter";
+import { FirestorePermissionError } from "@/firebase/errors";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters.").max(50),
@@ -48,6 +51,7 @@ const WhatsAppIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const firestore = useFirestore();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,22 +65,47 @@ export function ContactSection() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
     
-    const subject = encodeURIComponent(`Contact Form Message from ${values.name}`);
-    const body = encodeURIComponent(
-      `Name: ${values.name}\n\nEmail: ${values.email}\n\nMessage:\n${values.message}`
-    );
-    const mailtoLink = `mailto:deebadharshinie31@gmail.com?subject=${subject}&body=${body}`;
+    if (!firestore) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "An unexpected error occurred. Please try again later.",
+        });
+        setIsSubmitting(false);
+        return;
+    }
 
-    // Open the user's default email client
-    window.location.href = mailtoLink;
-    
-    toast({
-        title: "Email Client Opened",
-        description: "Your email application has been opened to send the message.",
-    });
+    const contactData = {
+      ...values,
+      sentAt: serverTimestamp(),
+    };
 
-    form.reset();
-    setIsSubmitting(false);
+    const collectionRef = collection(firestore, 'contacts');
+
+    addDoc(collectionRef, contactData)
+      .then(() => {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for reaching out. I'll get back to you soon.",
+        });
+        form.reset();
+      })
+      .catch((serverError) => {
+        const permissionError = new FirestorePermissionError({
+          path: collectionRef.path,
+          operation: 'create',
+          requestResourceData: contactData
+        });
+        errorEmitter.emit('permission-error', permissionError);
+        toast({
+            variant: "destructive",
+            title: "Uh oh! Something went wrong.",
+            description: "Could not send your message. Please try again.",
+        });
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
   }
 
   return (
@@ -192,7 +221,7 @@ export function ContactSection() {
                                 )}
                                 />
                                 <Button type="submit" className="w-full" disabled={isSubmitting}>
-                                {isSubmitting ? "Opening Email..." : "Send Message"}
+                                {isSubmitting ? "Sending..." : "Send Message"}
                                 {!isSubmitting && <Send className="ml-2 h-4 w-4" />}
                                 </Button>
                             </form>
