@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -99,8 +100,18 @@ export function Header() {
       hasMounted && isScrolled ? "bg-background/80 border-b border-border/50 backdrop-blur-xl" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
-        <div className="flex-1"></div>
-        <nav className="hidden md:flex items-center gap-1">
+        <div className="flex items-center justify-start flex-1">
+          <Link href="#home" onClick={(e) => handleLinkClick(e, '#home')}>
+              <Image 
+                src="/dd logo.avif" 
+                alt="Logo" 
+                width={40} 
+                height={40} 
+                className="rounded-full"
+              />
+          </Link>
+        </div>
+        <nav className="hidden md:flex items-center gap-1 justify-center">
           {navLinks.map((link) => (
             <Link
               key={link.href}
