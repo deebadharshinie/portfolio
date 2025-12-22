@@ -18,7 +18,7 @@ export function AboutSection() {
   const imageUrl = "/about.png";
 
   return (
-    <section  className="py-20 md:py-32 bg-secondary">
+    <section  className="py-16 md:py-24 bg-secondary">
       <div id="about" className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-5 gap-12 items-center">
             <div className="md:col-span-2">
