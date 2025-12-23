@@ -14,15 +14,14 @@ export function AboutSection() {
   return (
     <section className="min-h-screen flex items-center justify-center py-12 md:py-20 bg-secondary">
       <div id="about" className="container mx-auto px-4 md:px-6">
-        <div className="grid md:grid-cols-1 gap-12 items-center">
-          <div className="md:col-span-1 text-center">
+        <div className="text-center">
             <h2 className="font-headline text-3xl md:text-4xl font-bold mb-4 text-primary">
               About Me
             </h2>
             <p className="text-muted-foreground text-lg mb-6 max-w-3xl mx-auto">
               I am a motivated and disciplined engineering student with a strong passion for web development and software engineering. I believe in learning by doing and continuously improving my technical skills through projects, internships, and self-study. Despite challenges, I remain focused on my career goals and committed to becoming a capable and confident developer.
             </p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8 max-w-3xl mx-auto">
                 {strengths.map(strength => (
                     <div key={strength} className="flex items-center justify-center gap-3">
                         <CheckCircle className="h-5 w-5 text-primary"/>
@@ -30,7 +29,6 @@ export function AboutSection() {
                     </div>
                 ))}
             </div>
-          </div>
         </div>
       </div>
     </section>
