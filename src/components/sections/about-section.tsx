@@ -12,7 +12,7 @@ const strengths = [
 
 export function AboutSection() {
   return (
-    <section className="py-12 md:py-20 bg-secondary">
+    <section className="min-h-screen flex items-center justify-center py-12 md:py-20 bg-secondary">
       <div id="about" className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-1 gap-12 items-center">
           <div className="md:col-span-1 text-center">
