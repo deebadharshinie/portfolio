@@ -17,7 +17,7 @@ import { useImageModal } from "@/context/ImageModalContext";
 const experiences = [
   {
     role: "Frontend Development Intern",
-    company: "PARKQwik",
+    company: "ParkQwik",
     period: "Ongoing",
     logoId: "parkqwik-logo",
     description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
@@ -29,7 +29,7 @@ const experiences = [
     ],
   },
   {
-    role: "Web Development Intern",
+    role: "Frontend Development",
     company: "Hazzino Technology, Theni",
     period: "January 2025",
     logoId: "hazzino-logo",
