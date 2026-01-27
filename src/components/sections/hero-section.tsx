@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Send } from "lucide-react";
 
 const titles = [
-  "Aspiring Full-Stack Developer",
+  "Aspiring AI powered App Developer",
   "Computer Science Engineering Student",
   "Frontend Enthusiast",
 ];
