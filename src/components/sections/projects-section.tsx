@@ -19,6 +19,13 @@ import { useImageModal } from "@/context/ImageModalContext";
 
 const projects = [
   {
+    id: "project-ai-grievance-redressal",
+    title: "AI Grievance Redressal System",
+    description: "An AI-powered system to automate and streamline the process of handling grievances, improving efficiency and response times.",
+    tags: ["AI", "Machine Learning", "Next.js", "Python"],
+    github: "https://github.com/deebadharshinie/Ai-Grivence-Redressal-System.git",
+  },
+  {
     id: "project-translation-system",
     title: "Audio Video Translation and Image description",
     description: "An advanced system for translating English audio and video content into multiple languages and generating image descriptions using Machine Learning and Deep Learning models.",

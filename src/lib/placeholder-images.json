@@ -77,6 +77,12 @@
       "description": "HTML5 and CSS3 logos.",
       "imageUrl": "/image copy 2.png",
       "imageHint": "html css"
+    },
+    {
+      "id": "project-ai-grievance-redressal",
+      "description": "An abstract representation of an AI-powered grievance system.",
+      "imageUrl": "https://picsum.photos/seed/grievance/600/400",
+      "imageHint": "AI system"
     }
   ]
 }
