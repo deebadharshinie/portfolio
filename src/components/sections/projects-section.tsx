@@ -42,13 +42,6 @@ const projects = [
     github: "https://github.com/deebadharshinie/audio-video-translation",
   },
   {
-    id: "project-parkqwik",
-    title: "ParkQwik Web Application",
-    description: "A seamless web app to help users recharge their FASTag and find nearby parking, providing a fast, convenient, and time-saving solution.",
-    tags: ["React", "Firebase", "Web App", "UI/UX"],
-    github: "https://github.com/deebadharshinie/parqwiq.git",
-  },
-  {
     id: "project-campus-connect",
     title: "Campus Connect",
     description: "A social platform for students to connect with peers, share notes, and stay updated on college events and announcements.",
