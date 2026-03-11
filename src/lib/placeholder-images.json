@@ -83,6 +83,12 @@
       "description": "An abstract representation of an AI-powered grievance system.",
       "imageUrl": "https://picsum.photos/seed/grievance/600/400",
       "imageHint": "AI system"
+    },
+    {
+      "id": "project-grocery-app",
+      "description": "A user interface for a grocery shopping application.",
+      "imageUrl": "https://picsum.photos/seed/grocery/600/400",
+      "imageHint": "grocery app"
     }
   ]
 }

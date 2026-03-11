@@ -26,6 +26,13 @@ const projects = [
     github: "https://github.com/deebadharshinie/Ai-Grivence-Redressal-System.git",
   },
   {
+    id: "project-grocery-app",
+    title: "Grocery Application",
+    description: "A mobile-first grocery shopping application to browse and purchase items, designed for a seamless user experience.",
+    tags: ["React Native", "Mobile App", "eCommerce"],
+    github: "https://github.com/deebadharshinie/Grocery-Application.git",
+  },
+  {
     id: "project-translation-system",
     title: "Audio Video Translation and Image description",
     description: "An advanced system for translating English audio and video content into multiple languages and generating image descriptions using Machine Learning and Deep Learning models.",
