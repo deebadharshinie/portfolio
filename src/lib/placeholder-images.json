@@ -87,7 +87,7 @@
     {
       "id": "project-grocery-app",
       "description": "A user interface for a grocery shopping application.",
-      "imageUrl": "https://picsum.photos/seed/grocery/600/400",
+      "imageUrl": "/grocery.png",
       "imageHint": "grocery app"
     }
   ]
