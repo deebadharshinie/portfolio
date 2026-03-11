@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -23,6 +24,7 @@ const projects = [
     description: "An AI-powered system to automate and streamline the process of handling grievances, improving efficiency and response times.",
     tags: ["AI", "Machine Learning", "Next.js", "Python"],
     github: "https://github.com/deebadharshinie/Ai-Grivence-Redressal-System.git",
+    live: "https://ai-grievance-rs3a.onrender.com/",
   },
   {
     id: "project-grocery-app",
