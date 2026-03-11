@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -11,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Github } from "lucide-react";
+import { Github, Globe } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
 import { useImageModal } from "@/context/ImageModalContext";
@@ -31,6 +30,7 @@ const projects = [
     description: "A mobile-first grocery shopping application to browse and purchase items, designed for a seamless user experience.",
     tags: ["React Native", "Mobile App", "eCommerce"],
     github: "https://github.com/deebadharshinie/Grocery-Application.git",
+    live: "https://groceryapplications.netlify.app",
   },
   {
     id: "project-translation-system",
@@ -84,7 +84,7 @@ export function ProjectsSection() {
           </p>
         </div>
         <div className="grid gap-8 sm:grid-cols-1 lg:grid-cols-2">
-          {projects.map((project) => {
+          {projects.map((project: any) => {
             const image = PlaceHolderImages.find(p => p.id === project.id);
             return (
               <Card key={project.id} className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
@@ -108,7 +108,7 @@ export function ProjectsSection() {
                         </CardHeader>
                         <CardContent className="p-0 flex-grow">
                             <div className="flex flex-wrap gap-2 mb-4">
-                                {project.tags.map(tag => (
+                                {project.tags.map((tag: string) => (
                                     <Badge key={tag} variant="secondary" className="bg-background border border-border">{tag}</Badge>
                                 ))}
                             </div>
@@ -120,6 +120,14 @@ export function ProjectsSection() {
                                 GitHub
                                 </Link>
                             </Button>
+                            {project.live && (
+                                <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
+                                    <Link href={project.live} target="_blank">
+                                    <Globe className="mr-2 h-4 w-4" />
+                                    Live Demo
+                                    </Link>
+                                </Button>
+                            )}
                         </div>
                     </div>
                 </div>
