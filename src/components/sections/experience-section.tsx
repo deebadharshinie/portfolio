@@ -18,7 +18,7 @@ const experiences = [
   {
     role: "Frontend Development Intern",
     company: "ParkQwik",
-    period: "",
+    period: "Jun-July 2025",
     logoId: "parkqwik-logo",
     description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
     responsibilities: [
