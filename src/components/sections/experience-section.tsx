@@ -18,7 +18,7 @@ const experiences = [
   {
     role: "Frontend Development Intern",
     company: "ParkQwik",
-    period: "Ongoing",
+    period: "",
     logoId: "parkqwik-logo",
     description: "Contributing to the frontend development of a real-world application, focusing on UI/UX enhancements and feature implementation.",
     responsibilities: [
@@ -81,7 +81,9 @@ export function ExperienceSection() {
                 <div className="flex-1">
                     <div className="flex flex-col sm:flex-row justify-between sm:items-center mb-2">
                         <CardTitle className="font-headline text-xl text-primary">{exp.role}</CardTitle>
-                        <Badge variant="outline" className="mt-2 sm:mt-0 border-primary/30 text-foreground bg-primary/20">{exp.period}</Badge>
+                        {exp.period && (
+                            <Badge variant="outline" className="mt-2 sm:mt-0 border-primary/30 text-foreground bg-primary/20">{exp.period}</Badge>
+                        )}
                     </div>
                     <CardDescription className="mb-4">{exp.company}</CardDescription>
                     <ul className="space-y-2">
