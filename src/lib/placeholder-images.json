@@ -25,12 +25,6 @@
       "imageHint": "language translation"
     },
     {
-      "id": "project-campus-connect",
-      "description": "Interface of a social platform for students on campus.",
-      "imageUrl": "/image copy 3.png",
-      "imageHint": "student community"
-    },
-    {
       "id": "project-event-scheduler",
       "description": "A calendar interface of an event scheduler app.",
       "imageUrl": "/image copy 4.png",
