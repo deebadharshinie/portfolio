@@ -77,6 +77,12 @@
       "description": "A user interface for a grocery shopping application.",
       "imageUrl": "/grocery.png",
       "imageHint": "grocery app"
+    },
+    {
+      "id": "poetry-award",
+      "description": "Certificate for the Kavithai Award at Kalvithiruvizha 2025.",
+      "imageUrl": "/award.png",
+      "imageHint": "poetry award"
     }
   ]
 }

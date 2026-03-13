@@ -4,13 +4,14 @@
 import Image from "next/image";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Trophy, Star, Award, ShieldCheck } from "lucide-react";
+import { Trophy, Star, Award, ShieldCheck, Feather } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { useImageModal } from "@/context/ImageModalContext";
 
 const hackathonImage = PlaceHolderImages.find(p => p.id === 'hackathon-win');
 const unstopImage = PlaceHolderImages.find(p => p.id === 'unstop-ranking');
 const academicExcellenceImage = PlaceHolderImages.find(p => p.id === 'academic-excellence-award');
+const poetryAwardImage = PlaceHolderImages.find(p => p.id === 'poetry-award');
 
 const certifications = [
   "Web Development", "Java", "HTML", "OOPs", "Generative AI", "SQL", "Python"
@@ -35,6 +36,12 @@ const achievements = [
     image: academicExcellenceImage,
     description: "Honored with the Academic Excellence Award for securing top ranks in the Anna University Examinations during the first year.",
   },
+  {
+    icon: <Feather className="h-8 w-8 text-primary" />,
+    title: "State-Level Poetry Award",
+    image: poetryAwardImage,
+    description: "Honored with the Kavithai Award at the Kalvithiruvizha 2025 State-Level Poetry Competition for creative expression.",
+  },
 ];
 
 export function AchievementsSection() {
@@ -52,7 +59,7 @@ export function AchievementsSection() {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2">
           {achievements.map((item, index) => (
             <Card key={index} className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
               {item.image && (
