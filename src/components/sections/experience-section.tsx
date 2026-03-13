@@ -16,6 +16,19 @@ import { useImageModal } from "@/context/ImageModalContext";
 
 const experiences = [
   {
+    role: "Full Stack Developer Intern",
+    company: "A Tech Company",
+    period: "Dec 2025 – Jan 2026",
+    logoId: "fullstack-intern-logo",
+    description: "Completed a Full Stack Development internship, gaining hands-on experience in building and managing web applications.",
+    responsibilities: [
+      "Gained hands-on experience in building and managing web applications.",
+      "Worked on both frontend and backend components.",
+      "Improved skills in web technologies and problem-solving.",
+      "Strengthened understanding of real-world software development workflows.",
+    ],
+  },
+  {
     role: "Frontend Development Intern",
     company: "ParkQwik",
     period: "Jun-July 2025",

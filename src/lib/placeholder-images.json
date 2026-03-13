@@ -83,6 +83,12 @@
       "description": "Certificate for the Kavithai Award at Kalvithiruvizha 2025.",
       "imageUrl": "/award.png",
       "imageHint": "poetry award"
+    },
+    {
+      "id": "fullstack-intern-logo",
+      "description": "Company logo for Full Stack Internship.",
+      "imageUrl": "/intern.png",
+      "imageHint": "company logo"
     }
   ]
 }
