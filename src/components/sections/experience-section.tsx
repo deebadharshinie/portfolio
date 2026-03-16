@@ -17,7 +17,7 @@ import { useImageModal } from "@/context/ImageModalContext";
 const experiences = [
   {
     role: "Full Stack Developer Intern",
-    company: "A Tech Company",
+    company: "Upskill",
     period: "Dec 2025 – Jan 2026",
     logoId: "fullstack-intern-logo",
     description: "Completed a Full Stack Development internship, gaining hands-on experience in building and managing web applications.",
