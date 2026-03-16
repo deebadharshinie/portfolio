@@ -1,7 +1,22 @@
 
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Code2, Users, BrainCircuit, Clock, Database, GitBranch, Cpu, ShieldCheck, Smartphone, Settings } from "lucide-react";
+import {
+  Code2,
+  Users,
+  BrainCircuit,
+  Clock,
+  Database,
+  GitBranch,
+  Cpu,
+  ShieldCheck,
+  Smartphone,
+  Settings,
+  Layers,
+  Component,
+  Server,
+  Trophy,
+} from "lucide-react";
 
 const skillsData = {
   technical: [
@@ -21,7 +36,15 @@ const skillsData = {
     { name: "Team Collaboration", icon: <Users />, description: "Effective in both team-based and independent work." },
     { name: "Problem Solving", icon: <BrainCircuit />, description: "Analytical approach to identifying and solving issues." },
     { name: "Time Management", icon: <Clock />, description: "Organized and efficient in managing tasks and deadlines." },
-  ]
+  ],
+  additional: [
+    { name: "Prompt Engineering & AI Tools", icon: <BrainCircuit /> },
+    { name: "AI-Powered Full Stack Development", icon: <Code2 /> },
+    { name: "MERN Stack Development", icon: <Layers /> },
+    { name: "Frontend Architecture", icon: <Component /> },
+    { name: "Deployment & Hosting", icon: <Server /> },
+    { name: "Project Development & Hackathons", icon: <Trophy /> },
+  ],
 };
 
 export function SkillsSection() {
@@ -30,14 +53,15 @@ export function SkillsSection() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl md:text-4xl font-bold text-primary transition-colors">
-            Technical & Soft Skills
+            My Skills & Expertise
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto mt-4">
             A snapshot of the programming languages, tools, and professional attributes I bring to the table.
           </p>
         </div>
-        <div className="grid gap-10 md:grid-cols-5">
-          <Card className="md:col-span-3 bg-background border-border/50">
+        <div className="grid gap-8 lg:grid-cols-3">
+          {/* Technical Skills */}
+          <Card className="bg-background border-border/50 lg:col-span-2">
             <CardHeader>
               <CardTitle className="font-headline text-2xl text-primary">Technical Skills</CardTitle>
             </CardHeader>
@@ -57,26 +81,50 @@ export function SkillsSection() {
               </div>
             </CardContent>
           </Card>
-          <Card className="md:col-span-2 bg-background border-border/50">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl text-primary">Soft Skills</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-6">
-                {skillsData.soft.map((skill) => (
-                  <li key={skill.name} className="flex items-start gap-4">
-                     <div className="mt-1">
-                      {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
-                     </div>
-                    <div>
-                      <h4 className="font-semibold text-foreground">{skill.name}</h4>
-                      <p className="text-sm text-muted-foreground">{skill.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+
+          <div className="flex flex-col gap-8">
+            {/* Soft Skills */}
+            <Card className="bg-background border-border/50">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl text-primary">Soft Skills</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-6">
+                  {skillsData.soft.map((skill) => (
+                    <li key={skill.name} className="flex items-start gap-4">
+                       <div className="mt-1">
+                        {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
+                       </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                        <p className="text-sm text-muted-foreground">{skill.description}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+            
+            {/* Additional Expertise */}
+            <Card className="bg-background border-border/50">
+              <CardHeader>
+                  <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
+              </CardHeader>
+              <CardContent>
+                  <ul className="space-y-5">
+                      {skillsData.additional.map((skill) => (
+                          <li key={skill.name} className="flex items-center gap-3 group">
+                            <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
+                              {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
+                            </div>
+                              <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                          </li>
+                      ))}
+                  </ul>
+              </CardContent>
+            </Card>
+          </div>
+
         </div>
       </div>
     </section>
