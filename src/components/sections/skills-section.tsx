@@ -59,14 +59,14 @@ export function SkillsSection() {
             A snapshot of the programming languages, tools, and professional attributes I bring to the table.
           </p>
         </div>
-        <div className="grid gap-8 lg:grid-cols-3">
+        <div className="grid gap-8 lg:grid-cols-2">
           {/* Technical Skills */}
-          <Card className="bg-background border-border/50 lg:col-span-2">
+          <Card className="bg-background border-border/50">
             <CardHeader>
               <CardTitle className="font-headline text-2xl text-primary">Technical Skills</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 gap-6">
                 {skillsData.technical.map((skill) => (
                   <div key={skill.name} className="flex items-center gap-3 group">
                     <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
@@ -83,44 +83,48 @@ export function SkillsSection() {
           </Card>
 
           {/* Soft Skills & Additional Expertise */}
-          <Card className="bg-background border-border/50">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl text-primary">Soft Skills</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-5">
-                {skillsData.soft.map((skill) => (
-                  <li key={skill.name} className="flex items-start gap-3 group">
-                      <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
-                      {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
-                      </div>
-                    <div>
-                      <h4 className="font-semibold text-foreground">{skill.name}</h4>
-                      <p className="text-sm text-muted-foreground">{skill.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-            
-            <CardHeader className="border-t border-border/50 pt-6">
-                <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
-            </CardHeader>
-            <CardContent>
+          <div className="space-y-8">
+            <Card className="bg-background border-border/50">
+              <CardHeader>
+                <CardTitle className="font-headline text-2xl text-primary">Soft Skills</CardTitle>
+              </CardHeader>
+              <CardContent>
                 <ul className="space-y-5">
-                    {skillsData.additional.map((skill) => (
-                        <li key={skill.name} className="flex items-start gap-3 group">
-                          <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
-                            {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
-                          </div>
-                            <div>
-                              <h4 className="font-semibold text-foreground">{skill.name}</h4>
-                            </div>
-                        </li>
-                    ))}
+                  {skillsData.soft.map((skill) => (
+                    <li key={skill.name} className="flex items-start gap-3 group">
+                        <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
+                        {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
+                        </div>
+                      <div>
+                        <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                        <p className="text-sm text-muted-foreground">{skill.description}</p>
+                      </div>
+                    </li>
+                  ))}
                 </ul>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+            
+            <Card className="bg-background border-border/50">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-5">
+                        {skillsData.additional.map((skill) => (
+                            <li key={skill.name} className="flex items-start gap-3 group">
+                              <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
+                                {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
+                              </div>
+                                <div>
+                                  <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </section>
