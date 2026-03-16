@@ -20,22 +20,16 @@ import {
 
 const skillsData = {
   technical: [
-    { name: "HTML5 & CSS3", icon: <Code2 />, level: "Advanced" },
-    { name: "JavaScript (ES6+)", icon: <Code2 />, level: "Intermediate" },
-    { name: "React & Next.js", icon: <Code2 />, level: "Intermediate" },
-    { name: "Java", icon: <Cpu />, level: "Intermediate" },
-    { name: "Python", icon: <Cpu />, level: "Beginner" },
-    { name: "SQL & Databases", icon: <Database />, level: "Intermediate" },
-    { name: "Git & GitHub", icon: <GitBranch />, level: "Intermediate" },
-    { name: "Firebase", icon: <ShieldCheck />, level: "Intermediate" },
-    { name: "Responsive Design", icon: <Smartphone />, level: "Advanced" },
-    { name: "API Integration", icon: <Settings />, level: "Intermediate" },
-  ],
-  soft: [
-    { name: "Growth Mindset", icon: <BrainCircuit />, description: "Eager to learn and adapt to new challenges." },
-    { name: "Team Collaboration", icon: <Users />, description: "Effective in both team-based and independent work." },
-    { name: "Problem Solving", icon: <BrainCircuit />, description: "Analytical approach to identifying and solving issues." },
-    { name: "Time Management", icon: <Clock />, description: "Organized and efficient in managing tasks and deadlines." },
+    { name: "HTML5 & CSS3", icon: <Code2 /> },
+    { name: "JavaScript (ES6+)", icon: <Code2 /> },
+    { name: "React & Next.js", icon: <Code2 /> },
+    { name: "Java", icon: <Cpu /> },
+    { name: "Python", icon: <Cpu /> },
+    { name: "SQL & Databases", icon: <Database /> },
+    { name: "Git & GitHub", icon: <GitBranch /> },
+    { name: "Firebase", icon: <ShieldCheck /> },
+    { name: "Responsive Design", icon: <Smartphone /> },
+    { name: "API Integration", icon: <Settings /> },
   ],
   additional: [
     { name: "Prompt Engineering & AI Tools", icon: <BrainCircuit /> },
@@ -44,6 +38,12 @@ const skillsData = {
     { name: "Frontend Architecture", icon: <Component /> },
     { name: "Deployment & Hosting", icon: <Server /> },
     { name: "Project Development & Hackathons", icon: <Trophy /> },
+  ],
+  soft: [
+    { name: "Growth Mindset", icon: <BrainCircuit />, description: "Eager to learn and adapt to new challenges." },
+    { name: "Team Collaboration", icon: <Users />, description: "Effective in both team-based and independent work." },
+    { name: "Problem Solving", icon: <BrainCircuit />, description: "Analytical approach to identifying and solving issues." },
+    { name: "Time Management", icon: <Clock />, description: "Organized and efficient in managing tasks and deadlines." },
   ],
 };
 
@@ -74,7 +74,6 @@ export function SkillsSection() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground">{skill.name}</h4>
-                      <p className="text-sm text-muted-foreground">{skill.level}</p>
                     </div>
                   </div>
                 ))}
