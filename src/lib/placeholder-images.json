@@ -44,8 +44,14 @@
     },
     {
       "id": "academic-excellence-award",
-      "description": "Academic Excellence Award from Nadar Saraswathi College of Engineering & Technology.",
+      "description": "Certificate for the Academic Excellence Award at Euphoria'26.",
       "imageUrl": "/prize.jpeg",
+      "imageHint": "award certificate"
+    },
+    {
+      "id": "featured-academic-award",
+      "description": "Certificate of academic achievement.",
+      "imageUrl": "/acad.png",
       "imageHint": "award certificate"
     },
     {

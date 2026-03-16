@@ -12,10 +12,18 @@ const hackathonImage = PlaceHolderImages.find(p => p.id === 'hackathon-win');
 const unstopImage = PlaceHolderImages.find(p => p.id === 'unstop-ranking');
 const academicExcellenceImage = PlaceHolderImages.find(p => p.id === 'academic-excellence-award');
 const poetryAwardImage = PlaceHolderImages.find(p => p.id === 'poetry-award');
+const featuredAcademicAwardImage = PlaceHolderImages.find(p => p.id === 'featured-academic-award');
 
 const certifications = [
   "Web Development", "Java", "HTML", "OOPs", "Generative AI", "SQL", "Python"
 ];
+
+const featuredAchievement = {
+  icon: <Award className="h-8 w-8 text-primary" />,
+  title: "Top Academic Performer",
+  image: featuredAcademicAwardImage,
+  description: "Recognized for outstanding academic performance and consistent dedication to learning in the Computer Science Engineering program.",
+};
 
 const achievements = [
   {
@@ -32,9 +40,9 @@ const achievements = [
   },
   {
     icon: <Award className="h-8 w-8 text-primary" />,
-    title: "Academic Excellence",
+    title: "Academic Excellence Award – 2025–26",
     image: academicExcellenceImage,
-    description: "Honored with the Academic Excellence Award at Euphoria '25 for achieving 8.5 & 8.85 GPA in Anna University examinations.",
+    description: "Received the Academic Excellence Award at Euphoria’26 for outstanding academic performance, achieving 9.22 and 8.64 GPA in Anna University examinations.",
   },
   {
     icon: <Feather className="h-8 w-8 text-primary" />,
@@ -58,32 +66,56 @@ export function AchievementsSection() {
             A showcase of my competitive successes, academic awards, and certified skills.
           </p>
         </div>
-
-        <div className="grid gap-8 md:grid-cols-2">
-          {achievements.map((item, index) => (
-            <Card key={index} className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
-              {item.image && (
-                <div className="aspect-video overflow-hidden relative cursor-pointer" onClick={() => openModal(item.image!.imageUrl)}>
-                  <Image
-                    src={item.image.imageUrl}
-                    alt={item.image.description}
-                    width={600}
-                    height={338}
-                    className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    data-ai-hint={item.image.imageHint}
-                  />
-                   <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/70 to-transparent"></div>
+        
+        <div className="space-y-8">
+          {featuredAchievement.image && (
+            <Card key="featured" className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+              <div className="aspect-video overflow-hidden relative cursor-pointer" onClick={() => openModal(featuredAchievement.image!.imageUrl)}>
+                <Image
+                  src={featuredAchievement.image.imageUrl}
+                  alt={featuredAchievement.image.description}
+                  fill
+                  className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  data-ai-hint={featuredAchievement.image.imageHint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/70 to-transparent"></div>
+              </div>
+              <CardContent className="p-6 relative">
+                <div className="absolute -top-8 right-6 p-3 bg-background rounded-full border border-primary/50">
+                    {featuredAchievement.icon}
                 </div>
-              )}
-               <CardContent className="p-6 relative">
-                 <div className="absolute -top-8 right-6 p-3 bg-background rounded-full border border-primary/50">
-                    {item.icon}
-                 </div>
-                <CardTitle className="font-headline text-xl mb-2">{item.title}</CardTitle>
-                <p className="text-muted-foreground text-sm">{item.description}</p>
+                <CardTitle className="font-headline text-xl mb-2">{featuredAchievement.title}</CardTitle>
+                <p className="text-muted-foreground text-sm">{featuredAchievement.description}</p>
               </CardContent>
             </Card>
-          ))}
+          )}
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {achievements.map((item, index) => (
+              <Card key={index} className="bg-secondary border-border/50 group overflow-hidden transition-all duration-300 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10">
+                {item.image && (
+                  <div className="aspect-video overflow-hidden relative cursor-pointer" onClick={() => openModal(item.image!.imageUrl)}>
+                    <Image
+                      src={item.image.imageUrl}
+                      alt={item.image.description}
+                      width={600}
+                      height={338}
+                      className="w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      data-ai-hint={item.image.imageHint}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-secondary via-secondary/70 to-transparent"></div>
+                  </div>
+                )}
+                <CardContent className="p-6 relative">
+                  <div className="absolute -top-8 right-6 p-3 bg-background rounded-full border border-primary/50">
+                      {item.icon}
+                  </div>
+                  <CardTitle className="font-headline text-xl mb-2">{item.title}</CardTitle>
+                  <p className="text-muted-foreground text-sm">{item.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
 
         <Card className="mt-12 bg-secondary border-border/50">
