@@ -40,9 +40,9 @@ const achievements = [
   },
   {
     icon: <Award className="h-8 w-8 text-primary" />,
-    title: "Academic Excellence Award – 2025–26",
+    title: "Academic Excellence Award – 2024–25",
     image: academicExcellenceImage,
-    description: "Received the Academic Excellence Award at Euphoria’26 for outstanding academic performance, achieving 9.22 and 8.64 GPA in Anna University examinations.",
+    description: "Received the Academic Excellence Award at Euphoria’25 for outstanding academic performance, achieving 8.5 and 8.85 GPA in Anna University examinations.",
   },
   {
     icon: <Feather className="h-8 w-8 text-primary" />,
