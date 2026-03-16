@@ -82,6 +82,27 @@ export function SkillsSection() {
             </CardContent>
           </Card>
 
+          {/* Additional Expertise */}
+          <Card className="bg-background border-border/50">
+            <CardHeader>
+              <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-5">
+                {skillsData.additional.map((skill) => (
+                  <li key={skill.name} className="flex items-start gap-3 group">
+                    <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
+                      {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+          
           {/* Soft Skills */}
           <Card className="bg-background border-border/50">
             <CardHeader>
@@ -97,27 +118,6 @@ export function SkillsSection() {
                     <div>
                       <h4 className="font-semibold text-foreground">{skill.name}</h4>
                       <p className="text-sm text-muted-foreground">{skill.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
-          
-          {/* Additional Expertise */}
-          <Card className="bg-background border-border/50">
-            <CardHeader>
-              <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ul className="space-y-5">
-                {skillsData.additional.map((skill) => (
-                  <li key={skill.name} className="flex items-start gap-3 group">
-                    <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
-                      {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-foreground">{skill.name}</h4>
                     </div>
                   </li>
                 ))}
