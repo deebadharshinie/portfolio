@@ -89,7 +89,7 @@ export function SkillsSection() {
                 <CardTitle className="font-headline text-2xl text-primary">Soft Skills</CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-6">
+                <ul className="space-y-5">
                   {skillsData.soft.map((skill) => (
                     <li key={skill.name} className="flex items-start gap-3 group">
                        <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
@@ -108,12 +108,12 @@ export function SkillsSection() {
             {/* Additional Expertise */}
             <Card className="bg-background border-border/50">
               <CardHeader>
-                  <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
+                  <CardTitle className="font-headline text-2xl text-primary text-center">Additional Expertise</CardTitle>
               </CardHeader>
               <CardContent>
-                  <ul className="space-y-5">
+                  <ul className="space-y-5 flex flex-col items-center">
                       {skillsData.additional.map((skill) => (
-                          <li key={skill.name} className="flex items-center gap-3 group">
+                          <li key={skill.name} className="flex items-center gap-3 group w-fit">
                             <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
                               {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
                             </div>
