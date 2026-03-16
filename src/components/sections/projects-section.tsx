@@ -55,6 +55,12 @@ const projects = [
     tags: ["Social Impact", "Next.js", "Healthcare"],
     github: "https://github.com/deebadharshinie/mediconnect",
   },
+  {
+    id: "project-smart-complaint-tracking",
+    title: "Smart Complaint Tracking System",
+    description: "A centralized platform for registering, assigning, and tracking consumer complaints in real time, improving transparency and efficiency in complaint resolution.",
+    tags: ["Web Application", "Node.js", "Database", "Admin Dashboard"],
+  },
 ];
 
 export function ProjectsSection() {
@@ -102,12 +108,14 @@ export function ProjectsSection() {
                             </div>
                         </CardContent>
                         <div className="flex justify-center gap-3 mt-4">
-                            <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
-                                <Link href={project.github} target="_blank">
-                                <Github className="mr-2 h-4 w-4" />
-                                GitHub
-                                </Link>
-                            </Button>
+                            {project.github && (
+                              <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
+                                  <Link href={project.github} target="_blank">
+                                  <Github className="mr-2 h-4 w-4" />
+                                  GitHub
+                                  </Link>
+                              </Button>
+                            )}
                             {project.live && (
                                 <Button variant="ghost" size="sm" asChild className="hover:bg-accent hover:text-primary">
                                     <Link href={project.live} target="_blank">

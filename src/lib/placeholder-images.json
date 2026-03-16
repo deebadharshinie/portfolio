@@ -44,7 +44,7 @@
     },
     {
       "id": "academic-excellence-award",
-      "description": "Certificate for the Academic Excellence Award at Euphoria’26.",
+      "description": "Certificate for the Academic Excellence Award at Euphoria’25.",
       "imageUrl": "/prize.jpeg",
       "imageHint": "award certificate"
     },
@@ -89,6 +89,12 @@
       "description": "Certificate for the Kavithai Award at Kalvithiruvizha 2025.",
       "imageUrl": "/award.png",
       "imageHint": "poetry award"
+    },
+    {
+      "id": "project-smart-complaint-tracking",
+      "description": "Dashboard for a smart complaint tracking system.",
+      "imageUrl": "https://picsum.photos/seed/complaint-system/600/400",
+      "imageHint": "dashboard analytics"
     },
     {
       "id": "fullstack-intern-logo",
