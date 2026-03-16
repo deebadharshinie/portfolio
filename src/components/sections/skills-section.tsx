@@ -108,16 +108,18 @@ export function SkillsSection() {
             {/* Additional Expertise */}
             <Card className="bg-background border-border/50">
               <CardHeader>
-                  <CardTitle className="font-headline text-2xl text-primary text-center">Additional Expertise</CardTitle>
+                  <CardTitle className="font-headline text-2xl text-primary">Additional Expertise</CardTitle>
               </CardHeader>
               <CardContent>
-                  <ul className="space-y-5 flex flex-col items-center">
+                  <ul className="space-y-5">
                       {skillsData.additional.map((skill) => (
-                          <li key={skill.name} className="flex items-center gap-3 group w-fit">
+                          <li key={skill.name} className="flex items-start gap-3 group">
                             <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
                               {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
                             </div>
-                              <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                              <div>
+                                <h4 className="font-semibold text-foreground">{skill.name}</h4>
+                              </div>
                           </li>
                       ))}
                   </ul>
