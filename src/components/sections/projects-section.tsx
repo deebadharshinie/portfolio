@@ -60,6 +60,7 @@ const projects = [
     title: "Smart Complaint Tracking System",
     description: "A centralized platform for registering, assigning, and tracking consumer complaints in real time, improving transparency and efficiency in complaint resolution.",
     tags: ["Web Application", "Node.js", "Database", "Admin Dashboard"],
+    github: "https://github.com/deebadharshinie/Complaint-Tracking-mechanism.git",
   },
 ];
 
