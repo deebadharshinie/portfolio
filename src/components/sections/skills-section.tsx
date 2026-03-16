@@ -91,8 +91,8 @@ export function SkillsSection() {
               <CardContent>
                 <ul className="space-y-6">
                   {skillsData.soft.map((skill) => (
-                    <li key={skill.name} className="flex items-start gap-4">
-                       <div className="mt-1">
+                    <li key={skill.name} className="flex items-start gap-3 group">
+                       <div className="p-2 bg-secondary rounded-md border border-transparent group-hover:border-primary transition-colors">
                         {React.cloneElement(skill.icon, { className: "h-5 w-5 text-primary" })}
                        </div>
                       <div>
