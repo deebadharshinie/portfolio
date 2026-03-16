@@ -26,6 +26,7 @@ const skillsData = {
     { name: "Java", icon: <Cpu /> },
     { name: "Python", icon: <Cpu /> },
     { name: "SQL & Databases", icon: <Database /> },
+    { name: "Mongo Db", icon: <Database /> },
     { name: "Git & GitHub", icon: <GitBranch /> },
     { name: "Firebase", icon: <ShieldCheck /> },
     { name: "Responsive Design", icon: <Smartphone /> },
