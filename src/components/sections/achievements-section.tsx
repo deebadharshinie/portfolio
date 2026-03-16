@@ -36,7 +36,7 @@ const achievements = [
     icon: <Star className="h-8 w-8 text-primary" />,
     title: "Unstop Rankings",
     image: unstopImage,
-    description: "Achieved 1st rank at college level and a global rank of 19718 (2025) through active participation in quizzes and hackathons.",
+    description: "Achieved 1st rank at college level and a global rank of 17,648 (2025) through active participation in quizzes and hackathons.",
   },
   {
     icon: <Award className="h-8 w-8 text-primary" />,
